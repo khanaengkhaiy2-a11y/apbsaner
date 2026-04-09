@@ -1,0 +1,2194 @@
+<!DOCTYPE html>
+<html lang="lo">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ສະເໜີ & ປະເມີນສິນເຊື່ອ — ທສກ APB</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Lao:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Noto Sans Lao',sans-serif;background:#e8f0f0;color:#1a1a1a;font-size:13px;min-height:100vh}
+.nav{background:linear-gradient(135deg,#005f5f,#003d3d);color:white;padding:0 16px;position:sticky;top:0;z-index:300;box-shadow:0 3px 12px rgba(0,0,0,.35);height:50px;display:flex;align-items:center}
+.nav-inner{width:100%;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.nav-brand{display:flex;align-items:center;gap:10px}
+.nav-logo{width:32px;height:32px;background:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:900;color:#006b6b;flex-shrink:0}
+.nav-brand h1{font-size:14px;font-weight:700;line-height:1.2}
+.nav-brand small{font-size:10px;opacity:.7;display:block}
+.nav-right{display:flex;align-items:center;gap:5px}
+.nbtn{border:none;border-radius:6px;padding:4px 11px;font-weight:700;cursor:pointer;font-family:inherit;font-size:11px;transition:all .2s;display:flex;align-items:center;gap:4px}
+.nbtn:hover{opacity:.85}
+.nbtn-white{background:white;color:#006b6b}
+.nbtn-green{background:#10b981;color:white}
+.nbtn-blue{background:#3b82f6;color:white}
+.nbtn-outline{background:rgba(255,255,255,.15);color:white;border:1px solid rgba(255,255,255,.3)}
+.step-bar{background:#004f4f;padding:0 12px;display:flex;align-items:stretch;position:sticky;top:50px;z-index:200;box-shadow:0 2px 6px rgba(0,0,0,.2)}
+.step-tab{padding:0 18px;height:38px;display:flex;align-items:center;gap:7px;cursor:pointer;font-size:11px;font-weight:700;color:rgba(255,255,255,.5);border-bottom:3px solid transparent;transition:all .2s;white-space:nowrap;user-select:none}
+.step-tab:hover{color:rgba(255,255,255,.85)}
+.step-tab.active{color:white;border-bottom-color:#10b981}
+.step-tab.done{color:rgba(255,255,255,.75)}
+.snum{width:19px;height:19px;border-radius:50%;background:rgba(255,255,255,.15);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;flex-shrink:0}
+.step-tab.active .snum{background:#10b981}
+.step-tab.done .snum{background:#3b82f6}
+#screen-type{min-height:calc(100vh - 88px);display:none;flex-direction:column;align-items:center;justify-content:center;gap:2rem;padding:2rem}
+#screen-type.active{display:flex}
+.sel-head{text-align:center}
+.sel-head h2{font-size:1.5rem;font-weight:700;color:#005f5f;margin-bottom:.4rem}
+.sel-head p{color:#6b7280;font-size:.9rem}
+.sel-cards{display:flex;gap:1.5rem;flex-wrap:wrap;justify-content:center}
+.sel-card{background:white;border:2px solid #e5e7eb;border-radius:14px;padding:2.2rem 2.8rem;cursor:pointer;text-align:center;transition:all .25s;box-shadow:0 2px 10px rgba(0,0,0,.06);min-width:190px}
+.sel-card:hover{border-color:#006b6b;transform:translateY(-5px);box-shadow:0 12px 28px rgba(0,107,107,.18)}
+.sel-card-icon{font-size:2.8rem;margin-bottom:.7rem}
+.sel-card-title{font-size:1.1rem;font-weight:700;color:#006b6b;margin-bottom:.25rem}
+.sel-card-desc{font-size:.78rem;color:#9ca3af}
+.two-panel{display:none;height:calc(100vh - 88px);grid-template-columns:480px 1fr;overflow:hidden}
+.two-panel.active{display:grid}
+@media(max-width:1050px){.two-panel{grid-template-columns:1fr;height:auto;overflow:visible}}
+.panel-l{overflow-y:auto;background:#f0f5f5;border-right:2px solid #d0e0e0;display:flex;flex-direction:column}
+.panel-hdr{padding:8px 14px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10;flex-shrink:0}
+.ph-teal{background:#006b6b;color:white}
+.ph-navy{background:#1e3a5f;color:white}
+.panel-hdr h3{font-size:12px;font-weight:700}
+.phbtns{display:flex;gap:4px}
+.phbtn{border:none;border-radius:5px;padding:4px 10px;font-size:10px;font-weight:700;cursor:pointer;font-family:inherit}
+.phbtn:hover{opacity:.85}
+.phbtn-save{background:#10b981;color:white}
+.phbtn-clear{background:#ef4444;color:white}
+.phbtn-next{background:#3b82f6;color:white}
+.phbtn-back{background:rgba(255,255,255,.2);color:white;border:1px solid rgba(255,255,255,.35)}
+.form-wrap{padding:10px;flex:1}
+.panel-r{overflow-y:auto;background:#c8d8d8}
+.prev-hdr{background:#004f4f;color:white;padding:8px 14px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10}
+.prev-hdr h3{font-size:12px;font-weight:700}
+.pvbtns{display:flex;gap:4px}
+.pvbtn{border:none;border-radius:5px;padding:4px 10px;font-size:10px;font-weight:700;cursor:pointer;font-family:inherit}
+.pvbtn:hover{opacity:.85}
+.pv-print{background:#10b981;color:white}
+.pv-pdf{background:#3b82f6;color:white}
+.preview-wrap{padding:12px;display:flex;flex-direction:column;align-items:center;gap:12px}
+.rpage{background:white;width:210mm;padding:12mm 14mm;box-shadow:0 4px 20px rgba(0,0,0,.2);border-radius:2px;font-size:11px;line-height:1.5;color:#111;font-family:'Noto Sans Lao',sans-serif}
+/* cards */
+.card{background:white;border-radius:8px;margin-bottom:8px;box-shadow:0 1px 4px rgba(0,0,0,.06);overflow:hidden}
+.card-hdr{padding:7px 12px;font-size:11px;font-weight:700;display:flex;justify-content:space-between;align-items:center}
+.ch-teal{background:#006b6b;color:white}
+.ch-gold{background:#7a5500;color:white}
+.ch-navy{background:#1e3a5f;color:white}
+.ch-plum{background:#5b21b6;color:white}
+.ch-green{background:#065f46;color:white}
+.card-body{padding:10px 12px}
+/* fields */
+.fg{display:grid;gap:7px}
+.fg2{grid-template-columns:1fr 1fr}
+.fg3{grid-template-columns:1fr 1fr 1fr}
+.fg4{grid-template-columns:1fr 1fr 1fr 1fr}
+.fg1{grid-template-columns:1fr}
+.ff{display:flex;flex-direction:column;gap:3px}
+.ff label{font-size:10px;font-weight:700;color:#555;text-transform:uppercase;letter-spacing:.3px}
+.ff input,.ff select,.ff textarea{padding:5px 7px;border:1px solid #d1d5db;border-radius:5px;font-family:inherit;font-size:12px;background:white;color:#1a1a1a;outline:none;width:100%;transition:border-color .15s}
+.ff input:focus,.ff select:focus,.ff textarea:focus{border-color:#006b6b;box-shadow:0 0 0 2px rgba(0,107,107,.1)}
+.ff textarea{resize:vertical;min-height:50px}
+.ff .ro{background:#f3f4f6;color:#444;font-weight:600}
+.ctabs,.ttabs{display:flex;gap:4px;flex-wrap:wrap}
+.ctab,.ttab{padding:3px 10px;border:1px solid #d1d5db;border-radius:20px;font-size:11px;cursor:pointer;background:white;font-family:inherit;font-weight:600;transition:all .15s}
+.ctab.on,.ttab.on{background:#006b6b;border-color:#006b6b;color:white}
+.fnote{font-size:10px;color:#666;background:#f9fafb;border-radius:4px;padding:4px 8px;margin-top:3px;line-height:1.5}
+/* IE table */
+.ie-tbl{width:100%;border-collapse:collapse;font-size:11px}
+.ie-tbl thead{background:#f3f4f6}
+.ie-tbl th{padding:5px 5px;text-align:left;font-size:10px;font-weight:700;color:#555;border-bottom:1px solid #e5e7eb}
+.ie-tbl td{padding:3px 2px;border-bottom:1px solid #f5f5f5}
+.ie-tbl td input,.ie-tbl td select{width:100%;padding:4px 5px;border:1px solid #e5e7eb;border-radius:4px;font-size:11px;font-family:inherit;background:white}
+.ie-tbl td input:focus,.ie-tbl td select:focus{border-color:#006b6b;outline:none}
+.btn-add{background:#006b6b;color:white;border:none;border-radius:4px;padding:4px 10px;font-size:10px;font-weight:700;cursor:pointer;font-family:inherit;margin-top:6px}
+.btn-add:hover{background:#004f4f}
+.btn-del{background:none;border:none;cursor:pointer;color:#ccc;font-size:14px;line-height:1;padding:0 2px}
+.btn-del:hover{color:#ef4444}
+.ie-tot{text-align:right;font-size:11px;color:#555;margin-top:5px;padding-top:5px;border-top:1px solid #e5e7eb}
+.ie-tot span{font-weight:700;color:#005f5f}
+/* collateral */
+.col-wrap{overflow-x:auto}
+.col-tbl{width:100%;border-collapse:collapse;font-size:10px;min-width:460px}
+.col-tbl thead{background:#006b6b;color:white}
+.col-tbl th{padding:5px 4px;text-align:center;font-weight:700}
+.col-tbl td{padding:3px 2px;border-bottom:1px solid #e5e7eb}
+.col-tbl td input{width:100%;padding:3px 5px;border:1px solid #e5e7eb;border-radius:3px;font-size:10px;font-family:inherit}
+.col-tbl td input:focus{border-color:#006b6b;outline:none}
+/* report */
+.r-hdr{text-align:center;margin-bottom:10px;padding-bottom:8px;border-bottom:2px solid #555}
+.r-state{font-size:10px;font-weight:700;line-height:1.9}
+.r-div{width:55px;border-bottom:1.5px solid #111;margin:4px auto 6px}
+.r-title{font-size:14px;font-weight:700;text-transform:uppercase;letter-spacing:.5px}
+.r-sub{font-size:10px;color:#555;margin-top:2px}
+.r-m3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-bottom:7px}
+.r-m2{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:7px}
+.rbox{border:1px solid #ddd;border-radius:3px;padding:5px 7px;background:#fafafa}
+.rbox-lbl{font-size:8.5px;color:#888;font-weight:700;text-transform:uppercase;margin-bottom:2px}
+.rbox-val{font-size:11px;font-weight:700;color:#005f5f}
+.sc-grid{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:6px;margin-bottom:8px}
+.sb{border-radius:5px;padding:7px 8px;text-align:center}
+.sb-lbl{font-size:8.5px;font-weight:700;text-transform:uppercase;opacity:.8;margin-bottom:3px}
+.sb-val{font-size:16px;font-weight:700;line-height:1}
+.sb-sub{font-size:8px;opacity:.7;margin-top:2px}
+.sb-teal{background:#005f5f;color:white}
+.sb-blue{background:#1e3a5f;color:white}
+.sb-amber{background:#7a5500;color:white}
+.sb-green{background:#065f46;color:white}
+.sb-red{background:#7f1d1d;color:white}
+.verdict{border-radius:5px;padding:9px 12px;margin-bottom:8px;border-left:4px solid}
+.v-pass{background:#f0fdf4;border-color:#059669;color:#064e3b}
+.v-warn{background:#fffbeb;border-color:#d97706;color:#78350f}
+.v-fail{background:#fef2f2;border-color:#dc2626;color:#7f1d1d}
+.v-title{font-size:12px;font-weight:700;margin-bottom:3px}
+.v-detail{font-size:10.5px;line-height:1.6}
+.dbar-wrap{margin:4px 0 8px}
+.dbar-lbl{font-size:9px;color:#666;margin-bottom:3px;display:flex;justify-content:space-between}
+.dbar-bg{height:9px;background:#e5e7eb;border-radius:5px;overflow:hidden}
+.dbar-fill{height:100%;border-radius:5px}
+.dbar-marks{display:flex;justify-content:space-between;font-size:8px;color:#999;margin-top:2px}
+.rec-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px}
+.rec-box{border:1px solid #e5e7eb;border-radius:4px;padding:6px 8px;background:#f9fafb}
+.rec-lbl{font-size:9px;color:#888;font-weight:700;text-transform:uppercase;margin-bottom:2px}
+.rec-val{font-size:12.5px;font-weight:700;color:#005f5f}
+.ie-sum{width:100%;border-collapse:collapse;font-size:10px;margin-bottom:7px}
+.ie-sum th,.ie-sum td{border:1px solid #ddd;padding:3px 5px}
+.ie-sum thead{background:#f3f4f6}
+.ie-sum th{text-align:center;font-size:9px;font-weight:700}
+.ie-sum .amt{text-align:right}
+.ie-sum .tot{font-weight:700;background:#f0fdf4}
+.ie-sum .exp-tot{font-weight:700;background:#fef2f2}
+.hdiv{border:none;border-top:1px dashed #ddd;margin:8px 0}
+.sch-ttl{font-size:11px;font-weight:700;background:#005f5f;color:white;padding:5px 8px}
+.sch-tbl{width:100%;border-collapse:collapse;font-size:10px}
+.sch-tbl th{background:#e5f5f5;padding:5px 4px;text-align:right;font-size:9.5px;font-weight:700;border:1px solid #ccc}
+.sch-tbl th:first-child{text-align:center}
+.sch-tbl td{padding:4px 4px;text-align:right;border:1px solid #e5e7eb}
+.sch-tbl td:first-child{text-align:center;color:#555;font-size:9.5px}
+.sch-tbl tr:nth-child(even) td{background:#f9fffe}
+.sch-tbl .brow td{background:#fffbeb;font-weight:700;color:#78350f}
+.sch-tbl .grow td{background:#f0fdf4}
+.sch-tbl .prow td{background:#eff6ff;color:#1e40af;font-style:italic}
+.sch-tbl .tot-row td{font-weight:700;background:#e5f5f5;border-top:2px solid #005f5f}
+.sch-sub{font-size:9px;color:#888;text-align:right;margin-top:3px}
+.prow2{display:flex;margin-bottom:3px;font-size:10.5px;align-items:baseline}
+.plbl{font-weight:700;min-width:120px;flex-shrink:0;padding-right:4px}
+.pval{border-bottom:1px dotted #bbb;flex:1;padding:0 3px;min-height:14px;word-break:break-word}
+.ptxt{border:1px solid #999;padding:4px 6px;min-height:30px;font-size:10px;line-height:1.5;white-space:pre-wrap;margin-bottom:4px}
+.psec{margin-bottom:8px}
+.psec-t{font-size:11px;font-weight:700;background:#f3f4f6;padding:3px 6px;border-bottom:1px solid #ddd;margin-bottom:4px}
+.p-col-tbl{width:100%;border-collapse:collapse;font-size:9.5px}
+.p-col-tbl th,.p-col-tbl td{border:1px solid #bbb;padding:2px 4px}
+.p-col-tbl thead{background:#e5e7eb}
+.p-col-tbl th{text-align:center;font-size:9px;font-weight:700}
+.sig-row{display:flex;justify-content:space-between;margin-top:14px}
+.sig-box{text-align:center;min-width:110px}
+.sig-name{font-size:10px;font-weight:700;margin-bottom:2px}
+.sig-line{border-top:1px solid #333;margin-top:24px;padding-top:3px;font-size:9.5px}
+.r-disc{font-size:9px;text-align:justify;line-height:1.5;color:#444;border-top:1px solid #ddd;padding-top:5px;margin-top:8px}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#10b981;color:white;padding:9px 22px;border-radius:8px;font-size:12px;font-weight:700;z-index:9999;opacity:0;transition:opacity .4s;pointer-events:none}
+.toast.show{opacity:1}
+.grace-badge{display:inline-block;background:#eff6ff;color:#1e40af;border:1px solid #bfdbfe;border-radius:3px;padding:1px 5px;font-size:8.5px;font-weight:700;margin-left:4px}
+@media print{
+  .nav,.step-bar,.panel-l,.prev-hdr,.pvbtns{display:none!important}
+  body{background:white;margin:0;padding:0}
+  /* Hide ALL two-panels first, show only active one */
+  .two-panel{display:none!important}
+  .two-panel.active{display:block!important;height:auto;overflow:visible}
+  .panel-r{background:white;overflow:visible}
+  .preview-wrap{padding:0;gap:0}
+  /* All rpage in non-active panels are hidden automatically since parent is hidden */
+  .rpage{box-shadow:none;width:100%;padding:8mm 10mm;margin-bottom:0;
+         page-break-after:always;page-break-inside:auto;border-radius:0}
+  .rpage:last-child{page-break-after:auto}
+  /* Schedule table: repeat header every page */
+  .sch-tbl{border-collapse:collapse;width:100%;table-layout:fixed}
+  .sch-tbl thead{display:table-header-group}
+  .sch-tbl tfoot{display:table-footer-group}
+  .sch-tbl tr{page-break-inside:avoid}
+  .sch-tbl tbody tr{page-break-inside:avoid;page-break-after:auto}
+  /* Keep titles with their tables */
+  .sch-ttl{page-break-after:avoid;page-break-before:avoid}
+  .r-hdr{page-break-after:avoid}
+  .r-m3,.r-m2,.sc-grid,.rec-grid{page-break-inside:avoid}
+  .verdict{page-break-inside:avoid}
+  /* ie-sum tables repeat header */
+  .ie-sum{table-layout:auto;width:100%}
+  .ie-sum thead{display:table-header-group}
+  .ie-sum tr{page-break-inside:avoid}
+  /* Sig row stays together */
+  .sig-row{page-break-inside:avoid}
+  @page{size:A4 portrait;margin:10mm 12mm}
+}
+
+/* ═══ USER SYSTEM ═══ */
+.user-overlay{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:500;display:flex;align-items:center;justify-content:center}
+.user-box{background:white;border-radius:14px;padding:28px 32px;width:340px;box-shadow:0 8px 40px rgba(0,0,0,.25)}
+.user-box h2{font-size:15px;font-weight:700;color:#005f5f;text-align:center;margin-bottom:4px}
+.user-box p{font-size:11px;color:#888;text-align:center;margin-bottom:18px}
+.user-ff{margin-bottom:12px}
+.user-ff label{display:block;font-size:10px;font-weight:700;color:#555;text-transform:uppercase;margin-bottom:3px}
+.user-ff input{width:100%;padding:7px 10px;border:1.5px solid #d1d5db;border-radius:7px;font-size:12px;font-family:inherit;outline:none}
+.user-ff input:focus{border-color:#006b6b}
+.user-btn{width:100%;background:#006b6b;color:white;border:none;border-radius:8px;padding:9px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;margin-bottom:8px}
+.user-btn:hover{background:#004f4f}
+.user-btn-sec{width:100%;background:white;color:#006b6b;border:1.5px solid #006b6b;border-radius:8px;padding:8px;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit}
+.user-btn-sec:hover{background:#f0fdf4}
+.user-err{color:#dc2626;font-size:10.5px;text-align:center;margin-top:6px;min-height:16px}
+.user-toggle{font-size:11px;color:#006b6b;text-align:center;cursor:pointer;margin-top:8px;text-decoration:underline}
+.user-info{background:rgba(255,255,255,.15);border-radius:6px;padding:3px 10px;font-size:11px;font-weight:700;color:white;display:flex;align-items:center;gap:6px}
+.user-info span{opacity:.8}
+.user-logout{background:none;border:1px solid rgba(255,255,255,.4);color:white;border-radius:4px;padding:2px 8px;font-size:10px;cursor:pointer;font-family:inherit}
+.user-logout:hover{background:rgba(255,255,255,.15)}
+/* Save list panel */
+.saves-overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:400;display:flex;justify-content:flex-end}
+.saves-panel{background:white;width:380px;height:100%;overflow-y:auto;box-shadow:-4px 0 20px rgba(0,0,0,.15);display:flex;flex-direction:column}
+.saves-hdr{background:#006b6b;color:white;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;flex-shrink:0}
+.saves-hdr h3{font-size:13px;font-weight:700}
+.saves-body{flex:1;overflow-y:auto;padding:12px}
+.save-card{border:1px solid #e5e7eb;border-radius:8px;padding:10px 12px;margin-bottom:8px;cursor:pointer;transition:border-color .2s}
+.save-card:hover{border-color:#006b6b;background:#f0fdf4}
+.save-card-title{font-size:12px;font-weight:700;color:#1a1a1a;margin-bottom:2px}
+.save-card-sub{font-size:10px;color:#888}
+.save-card-val{font-size:11px;font-weight:700;color:#006b6b;margin-top:3px}
+.save-card-btns{display:flex;gap:6px;margin-top:6px}
+.sc-load{background:#006b6b;color:white;border:none;border-radius:4px;padding:3px 10px;font-size:10px;cursor:pointer;font-family:inherit}
+.sc-del{background:#ef4444;color:white;border:none;border-radius:4px;padding:3px 8px;font-size:10px;cursor:pointer;font-family:inherit}
+.saves-empty{text-align:center;color:#aaa;font-size:12px;padding:30px 0}
+.saves-close{background:none;border:none;color:white;font-size:18px;cursor:pointer;line-height:1}
+
+/* ═══ CASH FLOW STEP ═══ */
+.cf-phase-bar{display:flex;border-radius:var(--border-radius-md);overflow:hidden;border:0.5px solid var(--color-border-secondary);margin-bottom:10px}
+.cf-phase{flex:1;padding:7px 10px;text-align:center;font-size:11px;font-weight:700;cursor:pointer;transition:opacity .15s}
+.cf-phase.const{background:#0C447C;color:#E6F1FB}
+.cf-phase.ramp{background:#633806;color:#FAEEDA}
+.cf-phase.oper{background:#27500A;color:#EAF3DE}
+.cf-phase.sep{background:var(--color-background-secondary);color:var(--color-text-tertiary);padding:7px 6px;font-size:14px;flex:0 0 20px;display:flex;align-items:center;justify-content:center}
+.cf-tbl-wrap{overflow-x:auto;margin-bottom:8px}
+.cf-tbl{border-collapse:collapse;font-size:11px;min-width:600px}
+.cf-tbl th{padding:5px 8px;text-align:right;font-size:10px;font-weight:700;color:var(--color-text-secondary);border:0.5px solid var(--color-border-tertiary);background:var(--color-background-secondary);white-space:nowrap}
+.cf-tbl th.row-lbl{text-align:left;min-width:160px;position:sticky;left:0;background:var(--color-background-secondary);z-index:2}
+.cf-tbl td{padding:5px 8px;text-align:right;border:0.5px solid var(--color-border-tertiary);color:var(--color-text-primary);white-space:nowrap}
+.cf-tbl td.row-lbl{text-align:left;font-size:10px;color:var(--color-text-secondary);position:sticky;left:0;background:var(--color-background-primary);z-index:2;padding-left:10px}
+.cf-tbl td.row-lbl.indent{padding-left:18px;font-style:italic}
+.cf-tbl td input{width:90px;padding:2px 5px;border:0.5px solid var(--color-border-secondary);border-radius:4px;font-size:11px;font-family:inherit;text-align:right;background:var(--color-background-primary);color:var(--color-text-primary)}
+.cf-tbl td input:focus{outline:none;border-color:#006b6b}
+.cf-tbl tr.sec-hdr td,.cf-tbl tr.sec-hdr th{background:#0C447C;color:#E6F1FB;font-size:10px;font-weight:700;padding:3px 8px}
+.cf-tbl tr.sec-hdr td.row-lbl{background:#0C447C;color:#E6F1FB}
+.cf-tbl tr.sum-row td{font-weight:700;background:var(--color-background-secondary)}
+.cf-tbl tr.ncf-row td{font-weight:700;background:#EAF3DE;color:#27500A}
+.cf-tbl tr.ncf-neg td{font-weight:700;background:#FCEBEB;color:#A32D2D}
+.cf-tbl tr.dscr-row td{font-weight:700;background:#E6F1FB;color:#0C447C}
+.cf-tbl tr.dscr-fail td{font-weight:700;background:#FAEEDA;color:#633806}
+.cf-tbl tr.grace-row td{background:#E6F1FB;color:#185FA5;font-style:italic;font-size:10px}
+.cf-tbl .yr-const{background:#E6F1FB10}
+.cf-tbl .yr-ramp{background:#FAEEDA10}
+.cf-yr-hdr-const{background:#0C447C!important;color:#E6F1FB!important}
+.cf-yr-hdr-ramp{background:#633806!important;color:#FAEEDA!important}
+.cf-yr-hdr-oper{background:#27500A!important;color:#EAF3DE!important}
+.cf-scorecard{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:10px}
+.cf-sc{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:9px 10px}
+.cf-sc-lbl{font-size:10px;color:var(--color-text-secondary);margin-bottom:3px}
+.cf-sc-val{font-size:17px;font-weight:500;color:var(--color-text-primary)}
+.cf-sc-sub{font-size:9px;color:var(--color-text-tertiary);margin-top:2px}
+.cf-verdict{border-radius:var(--border-radius-md);padding:9px 12px;border-left:3px solid;margin-bottom:10px}
+.cfv-pass{background:var(--color-background-success);border-color:var(--color-border-success);color:var(--color-text-success)}
+.cfv-warn{background:var(--color-background-warning);border-color:var(--color-border-warning);color:var(--color-text-warning)}
+.cfv-fail{background:var(--color-background-danger);border-color:var(--color-border-danger);color:var(--color-text-danger)}
+.cfv-title{font-size:12px;font-weight:700;margin-bottom:3px}
+.cfv-detail{font-size:10.5px;line-height:1.6}
+.irr-mode-tabs{display:flex;gap:4px;margin-bottom:8px}
+.irr-tab{padding:3px 12px;border:0.5px solid var(--color-border-secondary);border-radius:20px;font-size:11px;cursor:pointer;background:transparent;color:var(--color-text-secondary);font-family:inherit;font-weight:700}
+.irr-tab.on{background:#006b6b;border-color:#006b6b;color:white}
+/* CF preview page */
+.cf-rpage{background:white;width:210mm;padding:10mm 12mm;box-shadow:0 4px 20px rgba(0,0,0,.2);border-radius:2px;font-size:10px;line-height:1.4;color:#111;font-family:'Noto Sans Lao',sans-serif}
+
+/* ═══ IE MODE TABS ═══ */
+.ie-mode-tabs{display:flex;gap:6px;margin-bottom:0}
+.ie-mtab{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 10px;border:1.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);cursor:pointer;background:var(--color-background-primary);font-family:inherit;transition:all .2s;text-align:center;color:var(--color-text-secondary)}
+.ie-mtab:hover{border-color:#006b6b;background:var(--color-background-secondary)}
+.ie-mtab.on{border-color:#006b6b;background:#e6f4f4;color:#005f5f}
+.ie-mtab span:nth-child(2){font-size:12px;font-weight:700;color:inherit}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <div class="nav-brand">
+      <div class="nav-logo">ທສກ</div>
+      <div><h1>ສະເໜີ & ປະເມີນສິນເຊື່ອ</h1><small>Agricultural Promotion Bank — APB</small></div>
+    </div>
+    <div class="nav-right" id="navRight">
+      <div class="user-info" id="navUserInfo" style="display:none">
+        <span>👤</span><span id="navUserName">—</span>
+        <button class="user-logout" onclick="openSaves()">📁</button>
+        <button class="user-logout" onclick="userLogout()">ອອກ</button>
+      </div>
+      <button class="nbtn nbtn-outline" onclick="doSave()">💾 ບັນທຶກ</button>
+      <button class="nbtn nbtn-white" onclick="window.print()">🖨️ ພິມ</button>
+      <button class="nbtn nbtn-blue" onclick="doPDF()">📥 PDF</button>
+    </div>
+  </div>
+
+<!-- ═══ USER LOGIN / REGISTER OVERLAY ═══ -->
+<div class="user-overlay" id="userOverlay">
+  <div class="user-box">
+    <div style="text-align:center;margin-bottom:12px">
+      <div style="width:44px;height:44px;background:#e6f4f4;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 8px;font-size:20px">🏦</div>
+    </div>
+    <h2 id="uTitle">ເຂົ້າສູ່ລະບົບ</h2>
+    <p id="uSubtitle">ທະນາຄານສົ່ງເສີມກະສິກຳ — APB</p>
+    <div class="user-ff"><label>ຊື່ຜູ້ໃຊ້</label><input id="u_user" placeholder="username" autocomplete="username"></div>
+    <div class="user-ff"><label>ລະຫັດຜ່ານ</label><input id="u_pass" type="password" placeholder="password" autocomplete="current-password"></div>
+    <div class="user-ff" id="u_name_wrap" style="display:none"><label>ຊື່ສະແດງ</label><input id="u_name" placeholder="ທ. ສົມສັກ..."></div>
+    <button class="user-btn" id="uSubmitBtn" onclick="userSubmit()">ເຂົ້າສູ່ລະບົບ</button>
+    <button class="user-btn-sec" onclick="userSkip()">ໃຊ້ໂດຍບໍ່ login (ຊົ່ວຄາວ)</button>
+    <div class="user-err" id="uErr"></div>
+    <div class="user-toggle" id="uToggle" onclick="toggleUserMode()">ຍັງບໍ່ມີບັນຊີ? ສ້າງໃໝ່</div>
+  </div>
+</div>
+
+<!-- ═══ SAVES PANEL ═══ -->
+<div class="saves-overlay" id="savesOverlay" style="display:none" onclick="if(event.target===this)closeSaves()">
+  <div class="saves-panel">
+    <div class="saves-hdr">
+      <h3>📁 ໄຟລ໌ທີ່ບັນທຶກ</h3>
+      <button class="saves-close" onclick="closeSaves()">✕</button>
+    </div>
+    <div class="saves-body" id="savesBody"></div>
+  </div>
+</div>
+
+</nav>
+
+<div class="step-bar" id="stepBar" style="display:none">
+  <div class="step-tab active" id="stab0" onclick="goStep(0)"><span class="snum">1</span>ຂໍ້ມູນຜູ້ກູ້</div>
+  <div class="step-tab" id="stab1" onclick="goStep(1)"><span class="snum">2</span>ລາຍຮັບ & ລາຍຈ່າຍ</div>
+  <div class="step-tab" id="stab2" onclick="goStep(2)"><span class="snum">3</span>ປະເມີນ & ງວດຊຳລະ</div>
+
+</div>
+
+<!-- TYPE SELECT -->
+<div id="screen-type" class="active">
+  <div class="sel-head"><h2>🏦 ທະນາຄານສົ່ງເສີມກະສິກຳ</h2><p>ເລືອກປະເພດຜູ້ສະເໜີ</p></div>
+  <div class="sel-cards">
+    <div class="sel-card" onclick="selectType('ind')"><div class="sel-card-icon">👤</div><div class="sel-card-title">ບຸກຄົນ</div><div class="sel-card-desc">Individual / ບຸກຄົນທຳມະດາ</div></div>
+    <div class="sel-card" onclick="selectType('co')"><div class="sel-card-icon">🏢</div><div class="sel-card-title">ນິຕິບຸກຄົນ</div><div class="sel-card-desc">Company / ວິສາຫະກິດ</div></div>
+  </div>
+</div>
+
+<!-- STEP 0 -->
+<div class="two-panel" id="panel-s0">
+  <div class="panel-l">
+    <div class="panel-hdr ph-teal">
+      <h3 id="s0-title">📋 ຂໍ້ມູນຜູ້ກູ້</h3>
+      <div class="phbtns">
+        <button class="phbtn phbtn-clear" onclick="confirmClear()">🗑 ລ້າງ</button>
+        <button class="phbtn phbtn-save" onclick="doSave()">💾 ບັນທຶກ</button><button class="phbtn" style="background:rgba(255,255,255,.2);color:white;border:1px solid rgba(255,255,255,.35)" onclick="openSaves()">📁</button>
+        <button class="phbtn phbtn-next" onclick="goStep(1)">ຕໍ່ໄປ →</button>
+      </div>
+    </div>
+    <div class="form-wrap" id="s0-form"></div>
+  </div>
+  <div class="panel-r">
+    <div class="prev-hdr"><h3>📄 ຕົວຢ່າງ ຟອມສະເໜີ (Live)</h3><div class="pvbtns"><button class="pvbtn pv-print" onclick="window.print()">🖨️</button><button class="pvbtn pv-pdf" onclick="doPDF()">📥 PDF</button></div></div>
+    <div class="preview-wrap"><div class="rpage" id="prev-s0"></div></div>
+  </div>
+</div>
+
+<!-- STEP 1 -->
+<div class="two-panel" id="panel-s1">
+  <div class="panel-l">
+    <div class="panel-hdr ph-teal">
+      <h3>💰 ລາຍຮັບ & ລາຍຈ່າຍ</h3>
+      <div class="phbtns">
+        <button class="phbtn phbtn-back" onclick="goStep(0)">← ກັບ</button>
+        <button class="phbtn phbtn-save" onclick="doSave()">💾</button>
+        <button class="phbtn phbtn-next" onclick="goStep(2)">ປະເມີນ →</button>
+      </div>
+    </div>
+    <div class="form-wrap">
+
+      <!-- MODE SWITCHER -->
+      <div class="card">
+        <div class="card-hdr ch-teal">ຮູບແບບການປ້ອນຂໍ້ມູນ</div>
+        <div class="card-body" style="padding:8px 12px">
+          <div class="ie-mode-tabs">
+            <button class="ie-mtab on" id="mtab_fixed" onclick="setIEMode('fixed',this)">
+              <span style="font-size:15px">📋</span>
+              <span>ຄົງທີ່ (Fixed)</span>
+              <span>ລາຍຮັບ-ຈ່າຍ ເທົ່າກັນທຸກເດືອນ</span>
+            </button>
+            <button class="ie-mtab" id="mtab_proj" onclick="setIEMode('proj',this)">
+              <span style="font-size:15px">📅</span>
+              <span>ລາຍປີ (Yearly)</span>
+              <span>ລາຍຮັບ-ຈ່າຍ ຕ່າງກັນໃນແຕ່ລະປີ</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- MODE A: FIXED -->
+      <div id="ie-fixed-section">
+        <div class="card">
+          <div class="card-hdr ch-teal">ລາຍຮັບ (Income — ລາຍຮັບ)</div>
+          <div class="card-body">
+            <table class="ie-tbl"><thead><tr>
+              <th style="width:40%">ລາຍການ</th>
+              <th style="width:26%">ຈຳນວນ</th>
+              <th style="width:24%">ຄາບ</th>
+              <th style="width:10%"></th>
+            </tr></thead><tbody id="inc-tbody"></tbody></table>
+            <div class="ie-tot">ລາຍຮັບລວມ/ເດືອນ: <span id="inc-total">0</span></div>
+            <button class="btn-add" onclick="addIncRow()">+ ເພີ່ມລາຍຮັບ</button>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-hdr ch-navy">ລາຍຈ່າຍ (Expenses — ລາຍຈ່າຍ)</div>
+          <div class="card-body">
+            <table class="ie-tbl"><thead><tr>
+              <th style="width:40%">ລາຍການ</th>
+              <th style="width:26%">ຈຳນວນ</th>
+              <th style="width:24%">ຄາບ</th>
+              <th style="width:10%"></th>
+            </tr></thead><tbody id="exp-tbody"></tbody></table>
+            <div class="ie-tot">ລາຍຈ່າຍລວມ/ເດືອນ: <span id="exp-total">0</span></div>
+            <button class="btn-add" onclick="addExpRow()">+ ເພີ່ມລາຍຈ່າຍ</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- MODE B: YEARLY CF -->
+      <div id="ie-proj-section" style="display:none">
+
+        <!-- ລາຍຮັບ Yearly -->
+        <div class="card">
+          <div class="card-hdr ch-teal" style="display:flex;justify-content:space-between;align-items:center">
+            <span>ລາຍຮັບ ປີທີ 1 + % ການເຕີບໂຕ</span>
+          </div>
+          <div class="card-body">
+            <div style="overflow-x:auto">
+            <table style="width:100%;border-collapse:collapse;font-size:11px;min-width:580px">
+              <thead><tr style="background:var(--color-background-secondary)">
+                <th style="padding:5px 6px;border:0.5px solid var(--color-border-tertiary);text-align:left;min-width:110px;font-size:10px">ລາຍການ</th>
+                <th style="padding:5px 6px;border:0.5px solid var(--color-border-tertiary);text-align:right;width:70px;font-size:10px">ຈຳນວນ<br><span style="font-weight:400;color:var(--color-text-tertiary)">(Unit)</span></th>
+                <th style="padding:5px 6px;border:0.5px solid var(--color-border-tertiary);text-align:right;width:90px;font-size:10px">ລາຄາ/ໜ່ວຍ<br><span style="font-weight:400;color:var(--color-text-tertiary)">(Price)</span></th>
+                <th style="padding:5px 6px;border:0.5px solid var(--color-border-tertiary);text-align:right;width:110px;font-size:10px">ມູນຄ່າ ປີ 1<br><span style="font-weight:400;color:var(--color-text-tertiary)">(ແກ້ໄຂໄດ້)</span></th>
+                <th style="padding:5px 6px;border:0.5px solid var(--color-border-tertiary);text-align:right;width:70px;font-size:10px">% ເຕີບ<br><span style="font-weight:400;color:var(--color-text-tertiary)">/ປີ</span></th>
+                <th style="padding:5px 6px;border:0.5px solid var(--color-border-tertiary);width:24px;font-size:10px"></th>
+              </tr></thead>
+              <tbody id="cf-inc-tbody"></tbody>
+            </table>
+            </div>
+            <div class="ie-tot" style="margin-top:5px">ລາຍຮັບລວມ ປີທີ 1: <span id="cf-inc-total">0</span></div>
+            <button class="btn-add" onclick="cfAddIncRow()">+ ເພີ່ມລາຍຮັບ</button>
+          </div>
+        </div>
+
+        <!-- ລາຍຈ່າຍ Yearly -->
+        <div class="card">
+          <div class="card-hdr ch-navy" style="display:flex;justify-content:space-between;align-items:center">
+            <span>ລາຍຈ່າຍ ປີທີ 1 + % ການເຕີບໂຕ</span>
+          </div>
+          <div class="card-body">
+            <div style="overflow-x:auto">
+            <table style="width:100%;border-collapse:collapse;font-size:11px;min-width:580px">
+              <thead><tr style="background:var(--color-background-secondary)">
+                <th style="padding:5px 6px;border:0.5px solid var(--color-border-tertiary);text-align:left;min-width:110px;font-size:10px">ລາຍການ</th>
+                <th style="padding:5px 6px;border:0.5px solid var(--color-border-tertiary);text-align:right;width:70px;font-size:10px">ຈຳນວນ<br><span style="font-weight:400;color:var(--color-text-tertiary)">(Unit)</span></th>
+                <th style="padding:5px 6px;border:0.5px solid var(--color-border-tertiary);text-align:right;width:90px;font-size:10px">ລາຄາ/ໜ່ວຍ<br><span style="font-weight:400;color:var(--color-text-tertiary)">(Price)</span></th>
+                <th style="padding:5px 6px;border:0.5px solid var(--color-border-tertiary);text-align:right;width:110px;font-size:10px">ມູນຄ່າ ປີ 1<br><span style="font-weight:400;color:var(--color-text-tertiary)">(ແກ້ໄຂໄດ້)</span></th>
+                <th style="padding:5px 6px;border:0.5px solid var(--color-border-tertiary);text-align:right;width:70px;font-size:10px">% ເຕີບ<br><span style="font-weight:400;color:var(--color-text-tertiary)">/ປີ</span></th>
+                <th style="padding:5px 6px;border:0.5px solid var(--color-border-tertiary);width:24px;font-size:10px"></th>
+              </tr></thead>
+              <tbody id="cf-exp-tbody"></tbody>
+            </table>
+            </div>
+            <div class="ie-tot" style="margin-top:5px">ລາຍຈ່າຍລວມ ປີທີ 1: <span id="cf-exp-total">0</span></div>
+            <button class="btn-add" onclick="cfAddExpRow()">+ ເພີ່ມລາຍຈ່າຍ</button>
+          </div>
+        </div>
+
+        <!-- ຕາຕະລາງ CF ລາຍປີ: Mode toggle + table -->
+        <div class="card">
+          <div class="card-hdr ch-navy" style="display:flex;justify-content:space-between;align-items:center">
+            <span>ຕາຕະລາງ CF ລາຍປີ</span>
+            <div style="display:flex;gap:5px;align-items:center">
+              <span style="font-size:10px;color:var(--color-text-secondary)">ໃສ່ % → auto-fill | ແກ້ cell ໄດ້ເລີຍ</span>
+              <button class="btn-add" style="margin-top:0;font-size:10px;padding:3px 10px" onclick="cfRefillGrowth()">↺ ຄຳນວນຈາກ % ໃໝ່</button>
+            </div>
+          </div>
+          <div class="card-body" id="cf-yr-table-wrap" style="padding:8px 6px">
+            <div style="overflow-x:auto">
+              <table style="width:100%;border-collapse:collapse;font-size:11px">
+                <thead>
+                  <tr style="background:var(--color-background-secondary)">
+                    <th style="padding:6px 8px;text-align:center;border:0.5px solid var(--color-border-tertiary);width:55px;font-size:10px">ປີ</th>
+                    <th style="padding:6px 8px;text-align:right;border:0.5px solid var(--color-border-tertiary);font-size:10px">ລາຍຮັບ/ປີ<br><span style="font-weight:400;color:var(--color-text-tertiary)">(Income)</span></th>
+                    <th style="padding:6px 8px;text-align:right;border:0.5px solid var(--color-border-tertiary);font-size:10px">ລາຍຈ່າຍ/ປີ<br><span style="font-weight:400;color:var(--color-text-tertiary)">(Expenses)</span></th>
+                    <th style="padding:6px 8px;text-align:right;border:0.5px solid var(--color-border-tertiary);font-size:10px">ສຸດທິ/ປີ<br><span style="font-weight:400;color:var(--color-text-tertiary)">(Net Income)</span></th>
+                  </tr>
+                </thead>
+                <tbody id="cf-yr-tbody"></tbody>
+              </table>
+            </div>
+            <div style="margin-top:6px;font-size:10px;color:var(--color-text-secondary)">ສຸດທິ/ປີ = ລາຍຮັບ ລົບ ລາຍຈ່າຍ — ໃຊ້ຄຳນວນ DSCR ລາຍປີ</div>
+          </div>
+        </div>
+
+        <!-- ຕາຕະລາງ ລາຍປີ — ປ້ອນເອງໄດ້ -->
+        <div class="card">
+          <div class="card-hdr ch-navy" style="display:flex;justify-content:space-between;align-items:center">
+            <span>ຕາຕະລາງ ລາຍຮັບ-ລາຍຈ່າຍ ລາຍປີ (ແກ້ໄຂໄດ້)</span>
+            <button class="btn-add" style="margin-top:0;font-size:10px" onclick="cfRefillGrowth()">↺ ຄຳນວນໃໝ່</button>
+          </div>
+          <div class="card-body" style="padding:8px 6px">
+            <div style="overflow-x:auto">
+              <table style="width:100%;border-collapse:collapse;font-size:11px;min-width:400px">
+                <thead>
+                  <tr style="background:var(--color-background-secondary)">
+                    <th style="padding:6px 8px;text-align:center;border:0.5px solid var(--color-border-tertiary);width:60px;font-size:10px">ປີ</th>
+                    <th style="padding:6px 8px;text-align:right;border:0.5px solid var(--color-border-tertiary);font-size:10px">ລາຍຮັບ/ປີ<br><span style="font-weight:400;color:var(--color-text-tertiary)">(Income)</span></th>
+                    <th style="padding:6px 8px;text-align:right;border:0.5px solid var(--color-border-tertiary);font-size:10px">ລາຍຈ່າຍ/ປີ<br><span style="font-weight:400;color:var(--color-text-tertiary)">(Expenses)</span></th>
+                    <th style="padding:6px 8px;text-align:right;border:0.5px solid var(--color-border-tertiary);font-size:10px">ສຸດທິ/ປີ<br><span style="font-weight:400;color:var(--color-text-tertiary)">(Net Income)</span></th>
+                  </tr>
+                </thead>
+                <tbody id="cf-yr-tbody"></tbody>
+              </table>
+            </div>
+            <div style="margin-top:6px;font-size:10px;color:var(--color-text-secondary)">ສຸດທິ/ປີ = ລາຍຮັບ ລົບ ລາຍຈ່າຍ — ໃຊ້ຄຳນວນ DSCR ລາຍປີ</div>
+          </div>
+        </div>
+
+        <!-- ສະຫຼຸບ DSCR ລາຍປີ -->
+        <div class="card">
+          <div class="card-hdr ch-green">ສະຫຼຸບ DSCR (ອັດຕາສ່ວນລາຍໄດ້ຕໍ່ໜີ້) ລາຍປີ</div>
+          <div class="card-body" id="cf-dscr-summary">
+            <div style="text-align:center;color:var(--color-text-tertiary);font-size:12px;padding:12px">ໃສ່ຂໍ້ມູນ ວົງເງິນ, ດອກ, ໄລຍະ ໃນ Step 1 ກ່ອນ</div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- SHARED: ໝາຍເຫດ -->
+      <div class="card">
+        <div class="card-hdr ch-plum">ໝາຍເຫດ ແລະ ຂໍ້ມູນທົ່ວໄປ</div>
+        <div class="card-body">
+          <div class="fg fg2">
+            <div class="ff"><label>ສາຂາ / ພະນັກງານ</label><input id="f_branch" placeholder="ສຳນັກງານໃຫຍ່..." oninput="render()"></div>
+            <div class="ff"><label>ວັນທີ</label><input id="f_date" type="date" onchange="render()"></div>
+          </div>
+          <div class="ff" style="margin-top:7px"><label>ໝາຍເຫດ</label><input id="f_note" oninput="render()"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel-r">
+    <div class="prev-hdr" id="s1-prev-hdr">
+      <h3 id="s1-prev-title">📊 ສະຫຼຸບ (Live)</h3>
+      <div class="pvbtns">
+        <button class="pvbtn pv-print" onclick="window.print()">🖨️ ພິມ</button>
+        <button class="pvbtn pv-pdf" onclick="doPDF()">📥 PDF</button>
+      </div>
+    </div>
+    <div class="preview-wrap" id="s1-preview-wrap">
+      <div class="rpage" id="prev-s1"></div>
+    </div>
+  </div>
+</div>
+<!-- STEP 2 -->
+<div class="two-panel" id="panel-s2">
+  <div class="panel-l">
+    <div class="panel-hdr ph-navy">
+      <h3>🔍 ປະເມີນ & ເງື່ອນໄຂ</h3>
+      <div class="phbtns">
+        <button class="phbtn phbtn-back" onclick="goStep(1)">← ກັບ</button>
+        <button class="phbtn phbtn-save" onclick="doSave()">💾</button>
+
+      </div>
+    </div>
+    <div class="form-wrap">
+
+      <!-- Loan params synced from step0 but editable -->
+      <div class="card">
+        <div class="card-hdr ch-teal">ເງື່ອນໄຂສິນເຊື່ອ <span style="font-size:9px;opacity:.7;font-weight:400">— auto sync ຈາກ Step 1 (ແກ້ໄຂໄດ້)</span></div>
+        <div class="card-body">
+          <div class="fg fg3" style="margin-bottom:8px">
+            <div class="ff"><label>ວົງເງິນ (<span id="cur-lbl-a">ກີບ</span>)</label><input id="a_amount" type="number" oninput="render()"></div>
+            <div class="ff"><label>ດອກ (%/ປີ)</label><input id="a_rate" type="number" step="0.1" oninput="render()"></div>
+            <div class="ff"><label>ໄລຍະ (ດ.)</label><input id="a_term" type="number" oninput="render()"></div>
+          </div>
+
+          <!-- Loan type -->
+          <div style="font-size:10px;font-weight:700;color:#555;text-transform:uppercase;margin-bottom:4px">ຮູບແບບດອກເບ້ຍ</div>
+          <div class="ttabs" style="margin-bottom:8px">
+            <button class="ttab on" id="ttab_r" onclick="setLT('reducing',this)">ຕົ້ນຫຼຸດດອກຫຼຸດ</button>
+            <button class="ttab" id="ttab_b" onclick="setLT('balloon',this)">Balloon / ງວດໃຫຍ່</button>
+          </div>
+
+          <!-- Reducing options -->
+          <div id="opts-reducing">
+            <div class="fnote">ຕົ້ນຫຼຸດດອກຫຼຸດ (Reducing Balance) — EMI ຄົງທີ່ ຊຳລະທຸກງວດ ດອກຄຳນວນຈາກຍອດຄ້າງ</div>
+          </div>
+
+          <!-- Repayment schedule settings (shared) -->
+          <div style="margin-top:10px;padding-top:10px;border-top:0.5px solid var(--color-border-tertiary)">
+            <div style="font-size:10px;font-weight:700;color:#555;text-transform:uppercase;margin-bottom:6px">ກຳນົດງວດຊຳລະ (Repayment Schedule)</div>
+            <div class="fg fg3">
+              <div class="ff">
+                <label>ວັນທີ່ເລີ່ມຊຳລະ</label>
+                <input type="date" id="a_start_date" onchange="render()">
+              </div>
+              <div class="ff">
+                <label>ງວດຊຳລະ (ຄັ້ງ/ປີ)</label>
+                <select id="a_pay_freq" onchange="render()">
+                  <option value="12">12 — ທຸກເດືອນ</option>
+                  <option value="4">4 — ທຸກ 3 ເດືອນ (Quarterly)</option>
+                  <option value="2">2 — ທຸກ 6 ເດືອນ (Semi-annual)</option>
+                  <option value="1">1 — ທຸກປີ (Annual)</option>
+                </select>
+              </div>
+              <div class="ff">
+                <label>ຈຳນວນງວດທັງໝົດ</label>
+                <input class="ro" id="a_total_installments" readonly>
+              </div>
+            </div>
+            <div class="fnote" id="schedule-note" style="margin-top:6px">ຕົວຢ່າງ: 60 ງວດ × ທຸກເດືອນ = 5 ປີ</div>
+          </div>
+
+          <!-- Balloon options -->
+          <div id="opts-balloon" style="display:none">
+            <div class="fg fg2" style="margin-bottom:7px">
+              <div class="ff">
+                <label>ຊຳລະຕົ້ນທຶນ</label>
+                <select id="a_balloon_freq" onchange="render()">
+                  <option value="12">ປີລະ 1 ຄັ້ງ (ທ້າຍປີ)</option>
+                  <option value="6">6 ເດືອນ/ຄັ້ງ</option>
+                  <option value="3">3 ເດືອນ/ຄັ້ງ</option>
+                  <option value="0">ງວດສຸດທ້າຍ (Bullet)</option>
+                </select>
+              </div>
+              <div class="ff">
+                <label>ຊຳລະດອກ</label>
+                <select id="a_int_freq" onchange="render()">
+                  <option value="1">ທຸກເດືອນ</option>
+                  <option value="3">3 ເດືອນ/ຄັ້ງ</option>
+                  <option value="6">6 ເດືອນ/ຄັ້ງ</option>
+                </select>
+              </div>
+            </div>
+            <div class="fg fg2" style="margin-bottom:7px">
+              <div class="ff">
+                <label>ໄລຍະປອດໜີ (ເດືອນ)</label>
+                <input id="a_grace" type="number" min="0" max="60" value="0" placeholder="0" oninput="render()">
+              </div>
+              <div class="ff">
+                <label>ກຳນົດຕົ້ນທຶນ/ງວດ</label>
+                <select id="a_principal_mode" onchange="render()">
+                  <option value="equal">ເທົ່າກັນທຸກງວດ</option>
+                  <option value="custom">ກຳນົດເອງ</option>
+                </select>
+              </div>
+            </div>
+            <div class="fnote" id="balloon-note">ດອກຈ່າຍທຸກເດືອນ — ຕົ້ນທຶນຈ່າຍປີລະຄັ້ງ</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Readonly summary from Step0+1 -->
+      <div class="card">
+        <div class="card-hdr ch-green">ສະຫຼຸບຈາກ Step 1 & 2</div>
+        <div class="card-body">
+          <div class="fg fg2">
+            <div class="ff"><label>ຜູ້ກູ້</label><input class="ro" id="ro_name" readonly></div>
+            <div class="ff"><label>ໂທ</label><input class="ro" id="ro_tel" readonly></div>
+            <div class="ff"><label>ສະກຸນ</label><input class="ro" id="ro_cur" readonly></div>
+            <div class="ff"><label>ເປົ້າໝາຍ</label><input class="ro" id="ro_purpose" readonly></div>
+            <div class="ff"><label>ລາຍຮັບ/ດ.</label><input class="ro" id="ro_inc" readonly></div>
+            <div class="ff"><label>ລາຍຈ່າຍ/ດ.</label><input class="ro" id="ro_exp" readonly></div>
+            <div class="ff"><label>ລາຍໄດ້ສຸດທິ/ດ.</label><input class="ro" id="ro_net" readonly style="color:#005f5f;font-weight:700"></div>
+            <div class="ff"><label>EMI / ງວດ</label><input class="ro" id="ro_emi" readonly style="color:#1e3a5f;font-weight:700"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick result -->
+      <div class="card">
+        <div class="card-hdr ch-plum">ຜົນການວິເຄາະ</div>
+        <div class="card-body" id="sim-body"><div style="text-align:center;color:#aaa;padding:14px;font-size:12px">ໃສ່ຂໍ້ມູນ...</div></div>
+      </div>
+
+    </div>
+  </div>
+  <div class="panel-r">
+    <div class="prev-hdr"><h3>📑 ລາຍງານ & ຕາຕະລາງ (Live)</h3><div class="pvbtns"><button class="pvbtn pv-print" onclick="window.print()">🖨️</button><button class="pvbtn pv-pdf" onclick="doPDF()">📥 PDF</button></div></div>
+    <div class="preview-wrap" id="assess-wrap">
+      <div class="rpage" id="prev-assess"></div>
+      <div class="rpage" id="prev-sched"></div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ══════════════════════════════════════════
+//  STATE
+// ══════════════════════════════════════════
+let appType='', curStep=-1, currency='LAK', loanType='reducing';
+let incCtr=0, expCtr=0, colCtrI=0, colCtrC=0;
+const freqOpts=`<option value="monthly">ຕໍ່ເດືອນ</option><option value="daily">ຕໍ່ວັນ</option><option value="yearly">ຕໍ່ປີ</option>`;
+const curSym={LAK:'ກີບ',USD:'$',THB:'฿'};
+const curLblT={LAK:'ກີບ',USD:'ໂດລາ',THB:'ບາດ'};
+
+// ══════════════════════════════════════════
+//  NAVIGATION
+// ══════════════════════════════════════════
+function selectType(t){
+  appType=t;
+  document.getElementById('screen-type').classList.remove('active');
+  document.getElementById('stepBar').style.display='flex';
+  document.getElementById('s0-title').textContent=t==='ind'?'📋 ຟອມ — ບຸກຄົນ':'📋 ຟອມ — ນິຕິບຸກຄົນ';
+  document.getElementById('s0-form').innerHTML=t==='ind'?buildIndForm():buildCoForm();
+  document.querySelectorAll('.ctab').forEach(b=>b.addEventListener('click',function(){
+    currency=this.dataset.cur;
+    document.querySelectorAll('.ctab').forEach(x=>x.classList.remove('on'));
+    this.classList.add('on');
+    render();
+  }));
+  addColRow(t==='ind');
+  attachS0();
+  goStep(0);
+  loadSaved();
+}
+
+function goStep(s){
+  [0,1,2].forEach(i=>{
+    const p=document.getElementById('panel-s'+i);
+    if(p) p.classList.remove('active');
+    const t=document.getElementById('stab'+i);
+    if(t){t.classList.remove('active','done');if(i<s)t.classList.add('done');}
+  });
+  document.getElementById('panel-s'+s).classList.add('active');
+  document.getElementById('stab'+s).classList.add('active');
+  curStep=s;
+  if(s===2) pushToStep2();
+  render();
+}
+
+// ══════════════════════════════════════════
+//  PUSH Step0 data → Step2 (always overwrite)
+// ══════════════════════════════════════════
+function pushToStep2(){
+  const name=gv('f_applicant')||gv('f_coname')||'';
+  const tel=gv('f_phone')||'';
+  const purpose=gv('f_purpose')||'';
+  const P=gv('f_amount'); const R=gv('f_rate'); const T=gv('f_term');
+
+  setEl('ro_name',name);
+  setEl('ro_tel',tel);
+  setEl('ro_purpose',purpose);
+  setEl('ro_cur',currency+' — '+curLblT[currency]);
+
+  // ALWAYS sync from Step1 → Step2 (overwrite)
+  const aA=document.getElementById('a_amount');
+  const aR=document.getElementById('a_rate');
+  const aT=document.getElementById('a_term');
+  if(aA&&P) aA.value=P;
+  if(aR&&R) aR.value=R;
+  if(aT&&T) aT.value=T;
+
+  // update cur label
+  const cl=document.getElementById('cur-lbl-a');
+  if(cl) cl.textContent=curLblT[currency];
+}
+
+function setEl(id,v){const el=document.getElementById(id);if(el)el.value=v;}
+function gv(id){return document.getElementById(id)?.value||'';}
+function gn(id){return parseFloat(document.getElementById(id)?.value)||0;}
+function gi(id){return parseInt(document.getElementById(id)?.value)||0;}
+
+// ══════════════════════════════════════════
+//  FORMS
+// ══════════════════════════════════════════
+function buildIndForm(){
+  return `
+  <div class="card"><div class="card-hdr ch-teal">1. ຂໍ້ມູນ ການສະເໜີຂໍສິນເຊື່ອ</div><div class="card-body">
+    <div class="fg fg2" style="margin-bottom:7px">
+      <div class="ff"><label>ຊື່ຜູ້ສະເໜີ</label><input id="f_applicant" placeholder="ທ./ນາງ ຊື່ ນາມສະກຸນ"></div>
+      <div class="ff"><label>ໂທລະສັບ</label><input id="f_phone" placeholder="020 XXXX XXXX"></div>
+    </div>
+    <div style="margin-bottom:6px">
+      <div style="font-size:10px;font-weight:700;color:#555;text-transform:uppercase;margin-bottom:4px">ສະກຸນເງິນ</div>
+      <div class="ctabs"><button class="ctab on" data-cur="LAK">LAK ກີບ</button><button class="ctab" data-cur="USD">USD $</button><button class="ctab" data-cur="THB">THB ฿</button></div>
+    </div>
+    <div class="fg fg3" style="margin-bottom:7px">
+      <div class="ff"><label>ວົງເງິນ (<span class="cur-inline">ກີບ</span>)</label><input id="f_amount" type="number" placeholder="500000000"></div>
+      <div class="ff"><label>ດອກ (%/ປີ)</label><input id="f_rate" type="number" placeholder="9.5" step="0.1"></div>
+      <div class="ff"><label>ໄລຍະ (ດ.)</label><input id="f_term" type="number" placeholder="60"></div>
+    </div>
+    <div class="fg fg2" style="margin-bottom:7px">
+      <div class="ff"><label>ເປົ້າໝາຍ</label><input id="f_purpose" placeholder="ທຸລະກິດ..."></div>
+      <div class="ff"><label>ແຫຼ່ງທຶນ</label><input id="f_srcfund" placeholder="ລາຍໄດ້..."></div>
+      <div class="ff"><label>ຊຳລະຕົ້ນ</label><input id="f_ppay" placeholder="ທຸກເດືອນ..."></div>
+      <div class="ff"><label>ຊຳລະດອກ</label><input id="f_ipay" placeholder="ທຸກເດືອນ..."></div>
+    </div>
+    <div class="ff"><label>ວ່າງເວທີ</label><input id="f_coll"></div>
+    <div class="ff" style="margin-top:7px"><label>ແຜນການໃຊ້ເງິນ</label><textarea id="f_useplan"></textarea></div>
+  </div></div>
+  <div class="card"><div class="card-hdr ch-gold">2. ຂໍ້ມູນສ່ວນຕົວ</div><div class="card-body">
+    <div class="fg fg2">
+      <div class="ff"><label>ຊື່-ນາມສະກຸນ</label><input id="f_fullname"></div>
+      <div class="ff"><label>ວ.ດ.ປ ເກີດ</label><input id="f_dob" type="date"></div>
+      <div class="ff"><label>ອາຍຸ</label><input id="f_age" type="number"></div>
+      <div class="ff"><label>ເພດ</label><select id="f_gender"><option value="">--</option><option>ຊາຍ</option><option>ຍິງ</option></select></div>
+      <div class="ff"><label>ສັນຊາດ</label><input id="f_nation" value="ລາວ"></div>
+      <div class="ff"><label>ສາດສະໜາ</label><input id="f_relig" value="ພຸດທະ"></div>
+      <div class="ff"><label>ສະຖານະ</label><select id="f_fam"><option value="">--</option><option>ໂສດ</option><option>ແຕ່ງງານ</option><option>ໝ້າຍ</option><option>ຢ່າຮ້າງ</option></select></div>
+      <div class="ff"><label>ການສຶກສາ</label><input id="f_edu"></div>
+      <div class="ff"><label>ອາຊີບ</label><input id="f_job"></div>
+      <div class="ff"><label>ບ້ານຢູ່</label><input id="f_village"></div>
+    </div>
+    <div style="font-size:10px;font-weight:700;color:#888;border-top:1px solid #eee;margin:8px 0 5px;padding-top:6px">ບັດ ປຈຕ & ສຳໂນ</div>
+    <div class="fg fg3">
+      <div class="ff"><label>ບັດ ປຈຕ</label><input id="f_idno"></div>
+      <div class="ff"><label>ລົງວັນທີ</label><input id="f_iddate" type="date"></div>
+      <div class="ff"><label>ອອກໂດຍ</label><input id="f_idby"></div>
+      <div class="ff"><label>ສຳໂນ ເລກທີ</label><input id="f_famno"></div>
+      <div class="ff"><label>ລົງວັນທີ</label><input id="f_famdate" type="date"></div>
+      <div class="ff"><label>ອອກໂດຍ</label><input id="f_famby"></div>
+    </div>
+    <div class="fg fg3" style="margin-top:7px">
+      <div class="ff"><label>ຜົວ/ເມຍ</label><input id="f_spouse"></div>
+      <div class="ff"><label>ລູກ</label><input id="f_kids" type="number"></div>
+      <div class="ff"><label>ລູກຍິງ</label><input id="f_girls" type="number"></div>
+    </div>
+  </div></div>
+  <div class="card"><div class="card-hdr ch-navy" style="display:flex;justify-content:space-between">
+    <span>3. ຫຼັກຊັບ</span><button class="btn-add" style="margin-top:0" onclick="addColRow(true)">+ ເພີ່ມ</button>
+  </div><div class="card-body" style="padding:8px 6px">
+    <div class="col-wrap"><table class="col-tbl"><thead><tr><th>#</th><th>ປະເພດ</th><th>ໜ້າທີ່ດິນ</th><th>ເນື້ອທີ່</th><th>ເຈົ້າຂອງ</th><th>ສະຖານທີ່</th><th>ລາຄາ</th><th>ມູນຄ່າ</th><th></th></tr></thead><tbody id="col-ind"></tbody></table></div>
+  </div></div>
+  <div class="card"><div class="card-hdr ch-plum">4. ຂໍ້ມູນເພີ່ມ</div><div class="card-body">
+    <div class="ff"><label>ລາຍລະອຽດ</label><textarea id="f_extra"></textarea></div>
+  </div></div>`;
+}
+
+function buildCoForm(){
+  return `
+  <div class="card"><div class="card-hdr ch-teal">1. ຂໍ້ມູນ ການສະເໜີຂໍສິນເຊື່ອ</div><div class="card-body">
+    <div class="fg fg2" style="margin-bottom:7px">
+      <div class="ff"><label>ຊື່ວິສາຫະກິດ</label><input id="f_coname" placeholder="ບໍລິສັດ...ຈຳກັດ"></div>
+      <div class="ff"><label>ໂທລະສັບ</label><input id="f_phone"></div>
+      <div class="ff"><label>ຕາງໜ້າ</label><input id="f_rep"></div>
+      <div class="ff"><label>ຕຳແໜ່ງ</label><input id="f_pos"></div>
+    </div>
+    <div style="margin-bottom:6px">
+      <div style="font-size:10px;font-weight:700;color:#555;text-transform:uppercase;margin-bottom:4px">ສະກຸນ</div>
+      <div class="ctabs"><button class="ctab on" data-cur="LAK">LAK ກີບ</button><button class="ctab" data-cur="USD">USD $</button><button class="ctab" data-cur="THB">THB ฿</button></div>
+    </div>
+    <div class="fg fg3" style="margin-bottom:7px">
+      <div class="ff"><label>ວົງເງິນ (<span class="cur-inline">ກີບ</span>)</label><input id="f_amount" type="number"></div>
+      <div class="ff"><label>ດອກ (%/ປີ)</label><input id="f_rate" type="number" step="0.1"></div>
+      <div class="ff"><label>ໄລຍະ (ດ.)</label><input id="f_term" type="number"></div>
+    </div>
+    <div class="fg fg2" style="margin-bottom:7px">
+      <div class="ff"><label>ເປົ້າໝາຍ</label><input id="f_purpose"></div>
+      <div class="ff"><label>ແຫຼ່ງທຶນ</label><input id="f_srcfund"></div>
+      <div class="ff"><label>ຊຳລະຕົ້ນ</label><input id="f_ppay"></div>
+      <div class="ff"><label>ຊຳລະດອກ</label><input id="f_ipay"></div>
+    </div>
+    <div class="ff"><label>ວ່າງເວທີ</label><input id="f_coll"></div>
+    <div class="ff" style="margin-top:7px"><label>ແຜນໃຊ້ເງິນ</label><textarea id="f_useplan"></textarea></div>
+  </div></div>
+  <div class="card"><div class="card-hdr ch-gold">2. ຂໍ້ມູນວິສາຫະກິດ</div><div class="card-body">
+    <div class="fg fg2">
+      <div class="ff"><label>ຊື່ວິສາຫະກິດ</label><input id="f_bizname"></div>
+      <div class="ff"><label>ເຈົ້າຂອງ</label><input id="f_bizowner"></div>
+      <div class="ff"><label>ທະບຽນ ເລກທີ</label><input id="f_bizreg"></div>
+      <div class="ff"><label>ທຶນຈົດທະບຽນ</label><input id="f_bizcap" type="number"></div>
+      <div class="ff" style="grid-column:1/-1"><label>ສະຖານທີ່</label><input id="f_bizloc"></div>
+    </div>
+  </div></div>
+  <div class="card"><div class="card-hdr ch-navy">3. ຜູ້ຕາງໜ້າ</div><div class="card-body">
+    <div class="fg fg2">
+      <div class="ff"><label>ຊື່-ນາມສະກຸນ</label><input id="f_applicant"></div>
+      <div class="ff"><label>ອາຍຸ</label><input id="f_age" type="number"></div>
+      <div class="ff"><label>ສັນຊາດ</label><input id="f_nation" value="ລາວ"></div>
+      <div class="ff"><label>ອາຊີບ</label><input id="f_job"></div>
+      <div class="ff"><label>ບ້ານຢູ່</label><input id="f_village"></div>
+      <div class="ff"><label>ສະຖານະ</label><input id="f_fam"></div>
+    </div>
+    <div class="fg fg3" style="margin-top:7px">
+      <div class="ff"><label>ບັດ ປຈຕ</label><input id="f_idno"></div>
+      <div class="ff"><label>ລົງວັນທີ</label><input id="f_iddate" type="date"></div>
+      <div class="ff"><label>ອອກໂດຍ</label><input id="f_idby"></div>
+    </div>
+    <div class="fg fg3" style="margin-top:7px">
+      <div class="ff"><label>ຜົວ/ເມຍ</label><input id="f_spouse"></div>
+      <div class="ff"><label>ລູກ</label><input id="f_kids" type="number"></div>
+      <div class="ff"><label>ລູກຍິງ</label><input id="f_girls" type="number"></div>
+    </div>
+  </div></div>
+  <div class="card"><div class="card-hdr ch-plum">4. ປະຫວັດທຸລະກິດ</div><div class="card-body">
+    <div class="ff"><textarea id="f_bizhist"></textarea></div>
+  </div></div>
+  <div class="card"><div class="card-hdr ch-navy" style="display:flex;justify-content:space-between">
+    <span>5. ຫຼັກຊັບ</span><button class="btn-add" style="margin-top:0" onclick="addColRow(false)">+ ເພີ່ມ</button>
+  </div><div class="card-body" style="padding:8px 6px">
+    <div class="col-wrap"><table class="col-tbl"><thead><tr><th>#</th><th>ປະເພດ</th><th>ໜ້າທີ່ດິນ</th><th>ເນື້ອທີ່</th><th>ເຈົ້າຂອງ</th><th>ສະຖານທີ່</th><th>ລາຄາ</th><th>ມູນຄ່າ</th><th></th></tr></thead><tbody id="col-co"></tbody></table></div>
+  </div></div>`;
+}
+
+function attachS0(){
+  document.querySelectorAll('#s0-form input,#s0-form select,#s0-form textarea').forEach(el=>{
+    el.addEventListener('input',()=>render());
+    el.addEventListener('change',()=>render());
+  });
+}
+
+// ══════════════════════════════════════════
+//  COLLATERAL
+// ══════════════════════════════════════════
+function addColRow(isInd){
+  const tbId=isInd?'col-ind':'col-co';
+  const tb=document.getElementById(tbId);
+  if(!tb) return;
+  const id=(isInd?'i':'c')+(isInd?colCtrI++:colCtrC++);
+  const num=tb.children.length+1;
+  tb.insertAdjacentHTML('beforeend',`<tr id="cr_${id}">
+    <td style="text-align:center;color:#888;font-size:10px">${num}</td>
+    <td><input id="ct_${id}" placeholder="ທີ່ດິນ..."></td>
+    <td><input id="cn_${id}"></td>
+    <td><input id="ca_${id}" type="number" oninput="calcCV('${id}')"></td>
+    <td><input id="co_${id}"></td>
+    <td><input id="cl_${id}"></td>
+    <td><input id="cp_${id}" type="number" oninput="calcCV('${id}')"></td>
+    <td><input id="cv_${id}" readonly style="background:#f3f4f6"></td>
+    <td><button class="btn-del" onclick="document.getElementById('cr_${id}')?.remove();render()">×</button></td>
+  </tr>`);
+  attachS0();
+}
+function calcCV(id){
+  const a=parseFloat(document.getElementById('ca_'+id)?.value)||0;
+  const p=parseFloat(document.getElementById('cp_'+id)?.value)||0;
+  const v=document.getElementById('cv_'+id);
+  if(v) v.value=(a*p).toLocaleString();
+  render();
+}
+
+// ══════════════════════════════════════════
+//  IE ROWS
+// ══════════════════════════════════════════
+function addIncRow(){
+  const id='i'+(incCtr++);
+  document.getElementById('inc-tbody').insertAdjacentHTML('beforeend',`<tr id="ir_${id}">
+    <td><input id="il_${id}" placeholder="ເງິນເດືອນ..." oninput="render()"></td>
+    <td><input id="iv_${id}" type="number" placeholder="0" oninput="render()"></td>
+    <td><select id="if_${id}" onchange="render()">${freqOpts}</select></td>
+    <td><button class="btn-del" onclick="document.getElementById('ir_${id}')?.remove();render()">×</button></td>
+  </tr>`);
+}
+function addExpRow(){
+  const id='e'+(expCtr++);
+  document.getElementById('exp-tbody').insertAdjacentHTML('beforeend',`<tr id="er_${id}">
+    <td><input id="el_${id}" placeholder="ຄ່າຄອງຊີບ..." oninput="render()"></td>
+    <td><input id="ev_${id}" type="number" placeholder="0" oninput="render()"></td>
+    <td><select id="ef_${id}" onchange="render()">${freqOpts}</select></td>
+    <td><button class="btn-del" onclick="document.getElementById('er_${id}')?.remove();render()">×</button></td>
+  </tr>`);
+}
+function toMon(v,f){return f==='daily'?v*30:f==='yearly'?v/12:v;}
+function getIncRows(){const r=[];document.querySelectorAll('#inc-tbody tr').forEach(tr=>{const id=tr.id.replace('ir_','');const lbl=gv('il_'+id);const val=parseFloat(gv('iv_'+id))||0;const frq=gv('if_'+id)||'monthly';r.push({lbl,val,frq,mon:toMon(val,frq)});});return r;}
+function getExpRows(){const r=[];document.querySelectorAll('#exp-tbody tr').forEach(tr=>{const id=tr.id.replace('er_','');const lbl=gv('el_'+id);const val=parseFloat(gv('ev_'+id))||0;const frq=gv('ef_'+id)||'monthly';r.push({lbl,val,frq,mon:toMon(val,frq)});});return r;}
+
+// ══════════════════════════════════════════
+//  LOAN TYPE
+// ══════════════════════════════════════════
+function setLT(t,btn){
+  loanType=t;
+  document.querySelectorAll('.ttab').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+  document.getElementById('opts-reducing').style.display=t==='reducing'?'':'none';
+  document.getElementById('opts-balloon').style.display=t==='balloon'?'':'none';
+  render();
+}
+
+function updateBalloonNote(){
+  const bf=gv('a_balloon_freq')||'12';
+  const ifreq=gv('a_int_freq')||'1';
+  const grace=gi('a_grace')||0;
+  const bfLbl={'12':'ປີລະ 1 ຄັ້ງ','6':'6 ດ./ຄັ້ງ','3':'3 ດ./ຄັ້ງ','0':'ງວດສຸດທ້າຍ'};
+  const ifLbl={'1':'ທຸກເດືອນ','3':'3 ດ./ຄັ້ງ','6':'6 ດ./ຄັ້ງ'};
+  const graceNote=grace>0?` | ປອດໜີ ${grace} ດ.`:'';
+  document.getElementById('balloon-note').textContent=`ຊຳລະຕົ້ນ: ${bfLbl[bf]||bf+' ດ.'} | ດອກ: ${ifLbl[ifreq]||ifreq+' ດ.'}${graceNote}`;
+}
+
+// ══════════════════════════════════════════
+//  SCHEDULE BUILDERS
+// ══════════════════════════════════════════
+function buildReducingSched(P,r,n){
+  const emi=r===0?P/n:P*(r*Math.pow(1+r,n))/(Math.pow(1+r,n)-1);
+  const rows=[];let bal=P;
+  for(let i=1;i<=n;i++){
+    const int=bal*r;const prin=emi-int;bal=Math.max(0,bal-prin);
+    rows.push({m:i,prin,int,pay:emi,bal,type:'normal'});
+  }
+  return {rows,emi};
+}
+
+function buildBalloonSched(P,r,n){
+  // params
+  const balloonFreq=parseInt(gv('a_balloon_freq')||'12'); // how often principal paid; 0=bullet
+  const intFreq=parseInt(gv('a_int_freq')||'1');          // 1,3,6
+  const grace=Math.min(gi('a_grace')||0, n-1);
+
+  const rows=[];
+  let bal=P;
+  // principal installments: how many times?
+  const nPrinPayments = balloonFreq===0 ? 1 : Math.floor((n-grace)/balloonFreq);
+  const prinPerPayment = nPrinPayments>0 ? P/nPrinPayments : 0;
+
+  let accInt=0; // accumulated interest for interest payment periods
+  let emi_equiv=0; // for display
+
+  for(let m=1;m<=n;m++){
+    const monthlyInt=bal*r;
+    let prin=0, intPaid=0, rowType='normal';
+
+    const inGrace=m<=grace;
+    // interest payment: pay if m%intFreq===0 OR last month
+    const payInt=(!inGrace && (m%intFreq===0||m===n)) || (inGrace && (m%intFreq===0||m===grace||m===n));
+    // principal payment
+    const payPrin = !inGrace && balloonFreq>0 && (m-grace)%balloonFreq===0 && nPrinPayments>0;
+    const isBullet = !inGrace && balloonFreq===0 && m===n;
+
+    accInt+=monthlyInt;
+
+    if(inGrace){
+      rowType='grace';
+      if(payInt){intPaid=accInt;accInt=0;}
+    } else if(isBullet){
+      prin=bal;intPaid=accInt;accInt=0;rowType='balloon';
+    } else {
+      if(payPrin){prin=Math.min(prinPerPayment,bal);}
+      if(payInt){intPaid=accInt;accInt=0;}
+      if(payPrin) rowType='principal';
+    }
+
+    const pay=prin+intPaid;
+    bal=Math.max(0,bal-prin);
+    rows.push({m,prin,int:intPaid,monthlyInt,pay,bal,type:rowType,inGrace});
+    if(m===1) emi_equiv=monthlyInt+(prinPerPayment/Math.max(intFreq,1));
+  }
+  // emi display: avg monthly
+  const totalPay=rows.reduce((s,r)=>s+r.pay,0);
+  emi_equiv=totalPay/n;
+  return {rows,emi:emi_equiv};
+}
+
+// ══════════════════════════════════════════
+//  MASTER RENDER
+// ══════════════════════════════════════════
+function render(){
+  // update cur labels
+  document.querySelectorAll('.cur-inline').forEach(el=>el.textContent=curLblT[currency]);
+  const clA=document.getElementById('cur-lbl-a');if(clA)clA.textContent=curLblT[currency];
+
+  updateBalloonNote();
+
+  const incRows=getIncRows(), expRows=getExpRows();
+  const totalInc=incRows.reduce((s,r)=>s+r.mon,0);
+  const totalExp=expRows.reduce((s,r)=>s+r.mon,0);
+  const netInc=totalInc-totalExp;
+
+  // totals display
+  const iT=document.getElementById('inc-total');if(iT)iT.textContent=fmtN(totalInc)+' '+curSym[currency];
+  const eT=document.getElementById('exp-total');if(eT)eT.textContent=fmtN(totalExp)+' '+curSym[currency];
+
+  // get loan params: step2 overrides step0
+  const P_s0=gn('f_amount'), R_s0=gn('f_rate'), T_s0=gi('f_term');
+  const P_a=gn('a_amount'), R_a=gn('a_rate'), T_a=gi('a_term');
+  const P=P_a||P_s0, annR=R_a||R_s0, n=T_a||T_s0;
+  const r=annR/100/12;
+
+  let sched=[],emi=0;
+  if(P>0&&n>0){
+    if(loanType==='reducing'){const res=buildReducingSched(P,r,n);sched=res.rows;emi=res.emi;}
+    else{const res=buildBalloonSched(P,r,n);sched=res.rows;emi=res.emi;}
+  }
+
+  const dscr=emi>0?netInc/emi:0;
+  const debtR=totalInc>0?(emi/totalInc)*100:0;
+  const totalInt=sched.reduce((s,x)=>s+x.int,0);
+  const totalPay=sched.reduce((s,x)=>s+x.pay,0);
+
+  // step2 readonly
+  setEl('ro_name',gv('f_applicant')||gv('f_coname'));
+  setEl('ro_tel',gv('f_phone'));
+  setEl('ro_purpose',gv('f_purpose'));
+  setEl('ro_cur',currency+' — '+curLblT[currency]);
+  setEl('ro_inc',fmtN(totalInc)+' '+curSym[currency]);
+  setEl('ro_exp',fmtN(totalExp)+' '+curSym[currency]);
+  setEl('ro_net',fmtN(netInc)+' '+curSym[currency]);
+  setEl('ro_emi',emi?fmtN(emi,0)+' '+curSym[currency]:'—');
+
+  // Always push Step1 values → Step2 fields (so they stay in sync as user types)
+  const _aA=document.getElementById('a_amount');
+  const _aR=document.getElementById('a_rate');
+  const _aT=document.getElementById('a_term');
+  if(curStep!==2){
+    if(_aA&&P_s0)_aA.value=P_s0;
+    if(_aR&&R_s0)_aR.value=R_s0;
+    if(_aT&&T_s0)_aT.value=T_s0;
+  } else {
+    if(_aA&&!_aA.value&&P_s0)_aA.value=P_s0;
+    if(_aR&&!_aR.value&&R_s0)_aR.value=R_s0;
+    if(_aT&&!_aT.value&&T_s0)_aT.value=T_s0;
+  }
+
+  // recommend term
+  let recTerm='—';
+  if(P>0&&netInc>0){
+    for(let t of [6,12,18,24,36,48,60,84,120,180,240]){
+      const rr=annR/100/12;
+      const e=loanType==='reducing'?(rr===0?P/t:P*(rr*Math.pow(1+rr,t))/(Math.pow(1+rr,t)-1)):(P>0&&t>0?netInc/1.25:0);
+      const chk=loanType==='reducing'?e:P*rr+(P/Math.ceil(t/12));
+      if(chk>0&&netInc/chk>=1.25){recTerm=t+' ດ. ('+(t/12).toFixed(1)+' ປີ)';break;}
+    }
+  }
+  let maxLoan=0;
+  if(netInc>0&&n>0&&annR>0){
+    const rr=annR/100/12;
+    const em=netInc/1.25;
+    maxLoan=loanType==='reducing'?em*(Math.pow(1+rr,n)-1)/(rr*Math.pow(1+rr,n)):0;
+  }
+
+  // sim body
+  buildSimBody(dscr,debtR,emi,recTerm,maxLoan,netInc);
+
+  // pages
+  if(curStep===0) buildPageForm();
+  if(curStep===1) ieStepRender(incRows,expRows,totalInc,totalExp,netInc);
+  cfUpdateScheduleNote();
+  if(curStep===2){buildPageAssess(P,annR,n,totalInc,totalExp,netInc,emi,dscr,debtR,recTerm,maxLoan,totalInt,totalPay,incRows,expRows);buildPageSched(sched,P,annR,n,totalInt,totalPay);}
+}
+
+function buildSimBody(dscr,debtR,emi,recTerm,maxLoan,netInc){
+  const sb=document.getElementById('sim-body');if(!sb)return;
+  if(!emi){sb.innerHTML='<div style="text-align:center;color:#aaa;padding:14px;font-size:12px">ໃສ່ວົງເງິນ, ດອກ, ໄລຍະ...</div>';return;}
+  const dc=dscr>=1.25?'#059669':dscr>=1?'#d97706':'#dc2626';
+  const bg=dscr>=1.25?'#f0fdf4':dscr>=1?'#fffbeb':'#fef2f2';
+  sb.innerHTML=`<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;font-size:11px">
+    <div style="background:${bg};border-radius:5px;padding:8px;border-left:3px solid ${dc}">
+      <div style="font-size:9px;color:#888;font-weight:700;text-transform:uppercase">DSCR</div>
+      <div style="font-size:22px;font-weight:700;color:${dc}">${fmtN(dscr,2)}</div>
+      <div style="font-size:9px;color:#666">${dscr>=1.25?'✓ ຜ່ານ':dscr>=1?'⚠ ຕ່ຳ':'✗ ບໍ່ຜ່ານ'} | ເກນ ≥ 1.25</div>
+    </div>
+    <div style="background:#eff6ff;border-radius:5px;padding:8px;border-left:3px solid #3b82f6">
+      <div style="font-size:9px;color:#888;font-weight:700;text-transform:uppercase">Debt Ratio</div>
+      <div style="font-size:22px;font-weight:700;color:#1e40af">${fmtN(debtR,1)}%</div>
+      <div style="font-size:9px;color:#666">ເກນ ≤ 60%</div>
+    </div>
+    <div style="background:#fafafa;border-radius:5px;padding:8px;border:1px solid #e5e7eb">
+      <div style="font-size:9px;color:#888;font-weight:700;text-transform:uppercase">ໄລຍະທີ່ເໝາະ</div>
+      <div style="font-size:13px;font-weight:700;color:#005f5f">${recTerm}</div>
+    </div>
+    <div style="background:#fafafa;border-radius:5px;padding:8px;border:1px solid #e5e7eb">
+      <div style="font-size:9px;color:#888;font-weight:700;text-transform:uppercase">ວົງເງິນສູງສຸດ</div>
+      <div style="font-size:12px;font-weight:700;color:#005f5f">${maxLoan?fmtC(Math.max(0,maxLoan)):'—'}</div>
+    </div>
+  </div>`;
+}
+
+// ══════════════════════════════════════════
+//  FORMAT
+// ══════════════════════════════════════════
+function fmtN(n,d=0){if(isNaN(n)||n===undefined)return'—';return Math.round(n).toLocaleString('en-US');}
+function fmtC(n){if(!n&&n!==0)return'—';if(currency==='USD')return'$'+Math.round(n).toLocaleString();if(currency==='THB')return'฿'+Math.round(n).toLocaleString();return Math.round(n).toLocaleString()+' ກີບ';}
+function getCols(tbId){const rows=[];document.querySelectorAll('#'+tbId+' tr[id^="cr_"]').forEach((tr,i)=>{const id=tr.id.replace('cr_','');rows.push({num:i+1,type:gv('ct_'+id),title:gv('cn_'+id),area:gv('ca_'+id),owner:gv('co_'+id),loc:gv('cl_'+id),price:gv('cp_'+id),val:gv('cv_'+id)});});return rows;}
+
+// ══════════════════════════════════════════
+//  PAGE BUILDERS
+// ══════════════════════════════════════════
+function buildPageForm(){
+  const isInd=appType==='ind';
+  const name=gv('f_applicant')||gv('f_coname')||'';
+  const P=gn('f_amount');
+  const cols=getCols(isInd?'col-ind':'col-co');
+  const colHtml=cols.length?`<table class="p-col-tbl"><thead><tr><th>#</th><th>ປະເພດ</th><th>ໜ້າທີ່</th><th>ເນື້ອທີ່</th><th>ເຈົ້າຂອງ</th><th>ສະຖານທີ່</th><th>ລາຄາ</th><th>ມູນຄ່າ</th></tr></thead><tbody>${cols.map(c=>`<tr><td style="text-align:center">${c.num}</td><td>${c.type||'-'}</td><td>${c.title||'-'}</td><td>${c.area||'-'}</td><td>${c.owner||'-'}</td><td>${c.loc||'-'}</td><td>${c.price||'-'}</td><td>${c.val||'-'}</td></tr>`).join('')}</tbody></table>`:'<p style="font-size:10px;color:#aaa">—</p>';
+
+  let extraSec = gv('f_extra') ? '<div class="psec"><div class="psec-t">3. ຂໍ້ມູນເພີ່ມເຕີມ</div><div class="ptxt">'+gv('f_extra').replace(/</g,'&lt;')+'</div></div>' : '';
+  let bizhistSec = gv('f_bizhist') ? '<div class="psec"><div class="psec-t">4. ປະຫວັດທຸລະກິດ</div><div class="ptxt">'+gv('f_bizhist').replace(/</g,'&lt;')+'</div></div>' : '';
+  let useplanSec = gv('f_useplan') ? '<div class="ptxt">'+gv('f_useplan').replace(/</g,'&lt;')+'</div>' : '';
+  let details='';
+  if(isInd){details=`<div class="psec"><div class="psec-t">2. ຂໍ້ມູນສ່ວນຕົວ</div>
+    <div class="prow2"><span class="plbl">ຊື່-ນາມສະກຸນ:</span><span class="pval">${gv('f_fullname')} ອາ ${gv('f_age')||'.'} ເພດ ${gv('f_gender')}</span></div>
+    <div class="prow2"><span class="plbl">ອາຊີບ / ຄອບຄົວ:</span><span class="pval">${gv('f_job')||'.'} | ${gv('f_fam')}</span></div>
+    <div class="prow2"><span class="plbl">ບ້ານຢູ່:</span><span class="pval">${gv('f_village')}</span></div>
+    <div class="prow2"><span class="plbl">ສັນຊາດ / ສາດ:</span><span class="pval">${gv('f_nation')} / ${gv('f_relig')}</span></div>
+    <div class="prow2"><span class="plbl">ບັດ ປຈຕ:</span><span class="pval">${gv('f_idno')||'.'} ລົງ ${gv('f_iddate')||'.'} ໂດຍ ${gv('f_idby')}</span></div>
+    <div class="prow2"><span class="plbl">ສຳໂນຄົວ:</span><span class="pval">${gv('f_famno')||'.'} ລົງ ${gv('f_famdate')||'.'}</span></div>
+    <div class="prow2"><span class="plbl">ຜົວ/ເມຍ / ລູກ:</span><span class="pval">${gv('f_spouse')||'.'} | ${gv('f_kids')||'0'} (ຍິງ ${gv('f_girls')||'0'})</span></div>
+  </div>`+extraSec;}
+  else{details=`<div class="psec"><div class="psec-t">2. ຂໍ້ມູນວິສາຫະກິດ</div>
+    <div class="prow2"><span class="plbl">ຊື່:</span><span class="pval">${gv('f_bizname')}</span></div>
+    <div class="prow2"><span class="plbl">ເຈົ້າຂອງ / ທະບຽນ:</span><span class="pval">${gv('f_bizowner')||'.'} | ${gv('f_bizreg')}</span></div>
+    <div class="prow2"><span class="plbl">ສະຖານທີ່:</span><span class="pval">${gv('f_bizloc')}</span></div>
+  </div><div class="psec"><div class="psec-t">3. ຜູ້ຕາງໜ້າ</div>
+    <div class="prow2"><span class="plbl">ຊື່ / ອາຍຸ:</span><span class="pval">${gv('f_applicant')||'.'} | ${gv('f_age')||'.'}</span></div>
+    <div class="prow2"><span class="plbl">ບ້ານ / ອາຊີບ:</span><span class="pval">${gv('f_village')||'.'} | ${gv('f_job')}</span></div>
+    <div class="prow2"><span class="plbl">ບັດ ປຈຕ:</span><span class="pval">${gv('f_idno')||'.'} ໂດຍ ${gv('f_idby')}</span></div>
+  </div>`+bizhistSec;}
+
+  document.getElementById('prev-s0').innerHTML=`
+  <div class="r-hdr"><div class="r-state">ສາທາລະນະລັດ ປະຊາທິປະໄຕ ປະຊາຊົນລາວ</div><div class="r-state">ສັນຕິພາບ ເອກະລາດ ປະຊາທິປະໄຕ ເອກະພາບ ວັດທະນະຖາວອນ</div>
+  <div class="r-div"></div><div class="r-title">ໜັງສືສະເໜີຂໍສິນເຊື່ອ</div>
+  <div class="r-sub">${isInd?'( ບຸກຄົນ )':'( ນິຕິບຸກຄົນ )'} — ທະນາຄານສົ່ງເສີມກະສິກຳ (APB)</div></div>
+  <div class="r-m3" style="margin-bottom:8px">
+    <div class="rbox"><div class="rbox-lbl">ຜູ້ກູ້</div><div class="rbox-val" style="font-size:10px">${name||'—'}</div></div>
+    <div class="rbox"><div class="rbox-lbl">ວົງເງິນ</div><div class="rbox-val">${P?fmtC(P):'—'}</div></div>
+    <div class="rbox"><div class="rbox-lbl">ດອກ / ໄລຍະ</div><div class="rbox-val">${gv('f_rate')||'—'}% | ${gv('f_term')||'—'} ດ.</div></div>
+  </div>
+  <div class="psec"><div class="psec-t">1. ຂໍ້ມູນ ການສະເໜີ</div>
+    <div class="prow2"><span class="plbl">ຜູ້ສະເໜີ:</span><span class="pval">${name||'.'}</span></div>
+    <div class="prow2"><span class="plbl">ໂທ:</span><span class="pval">${gv('f_phone')}</span></div>
+    <div class="prow2"><span class="plbl">ວົງເງິນ:</span><span class="pval">${P?fmtC(P):'.'}</span></div>
+    <div class="prow2"><span class="plbl">ເປົ້າໝາຍ:</span><span class="pval">${gv('f_purpose')}</span></div>
+    <div class="prow2"><span class="plbl">ໄລຍະ / ດອກ:</span><span class="pval">${gv('f_term')||'.'} ດ. | ${gv('f_rate')||'.'}%/ປີ</span></div>
+    <div class="prow2"><span class="plbl">ວ່າງເວທີ:</span><span class="pval">${gv('f_coll')}</span></div>
+    <div class="prow2"><span class="plbl">ຊຳລະຕົ້ນ / ດອກ:</span><span class="pval">${gv('f_ppay')||'.'} | ${gv('f_ipay')}</span></div>
+    ${useplanSec}
+  </div>
+  ${details}
+  <div class="psec"><div class="psec-t">${isInd?'4':'5'}. ຫຼັກຊັບ</div>${colHtml}</div>
+  <div class="r-disc">ຂ້າພະເຈົ້າໃນນາມຜູ້ກູ້ຢືມ ມີຄວາມຍິນດີສະໜອງຂໍ້ມູນ ແລະ ອະນຸຍາດໃຫ້ CIC ທຫລ ເປີດເຜີຍຂໍ້ມູນສິນເຊື່ອ.</div>
+  <div class="sig-row">
+    <div class="sig-box"><div class="sig-name">ຜູ້ສະເໜີ</div><div class="sig-line">ລົງນາມ __________</div></div>
+    <div class="sig-box"><div class="sig-name">ພະນັກງານ</div><div class="sig-line">ລົງນາມ __________</div></div>
+  </div>`;
+}
+
+function buildPageIE(incRows,expRows,totalInc,totalExp,netInc){
+  function rHtml(rows){if(!rows.length)return'<tr><td colspan="4" style="text-align:center;color:#aaa;font-size:9px">—</td></tr>';
+    return rows.map(r=>`<tr><td>${r.lbl||'—'}</td><td style="text-align:right">${fmtN(r.val)}</td><td style="text-align:center">${{monthly:'ດ.',daily:'ວ.',yearly:'ປ.'}[r.frq]}</td><td style="text-align:right;color:#005f5f">${fmtN(r.mon)}</td></tr>`).join('');}
+  const noteSecIE = gv('f_note') ? '<div style="margin-top:6px;font-size:10px;border:1px solid #e5e7eb;padding:5px 8px;border-radius:4px"><b>ໝາຍເຫດ:</b> '+gv('f_note')+'</div>' : '';
+  document.getElementById('prev-s1').innerHTML=`
+  <div class="r-hdr"><div class="r-title">ສະຫຼຸບ ລາຍຮັບ-ລາຍຈ່າຍ</div>
+  <div class="r-sub">${gv('f_applicant')||gv('f_coname')||'—'} | ${gv('f_date')||'—'}</div></div>
+  <div class="r-m3" style="margin-bottom:10px">
+    <div class="rbox"><div class="rbox-lbl">ລາຍຮັບ/ດ.</div><div class="rbox-val">${fmtC(totalInc)}</div></div>
+    <div class="rbox"><div class="rbox-lbl">ລາຍຈ່າຍ/ດ.</div><div class="rbox-val" style="color:#7f1d1d">${fmtC(totalExp)}</div></div>
+    <div class="rbox"><div class="rbox-lbl">ສຸດທິ/ດ.</div><div class="rbox-val" style="color:${netInc>=0?'#005f5f':'#7f1d1d'}">${fmtC(netInc)}</div></div>
+  </div>
+  <div style="font-size:10.5px;font-weight:700;margin-bottom:4px">ລາຍຮັບ</div>
+  <table class="ie-sum"><thead><tr><th>ລາຍການ</th><th>ຈຳນວນ</th><th>ຄາບ</th><th>ເທົ່າ/ດ.</th></tr></thead>
+  <tbody>${rHtml(incRows)}<tr class="tot"><td colspan="3">ລວມ</td><td class="amt">${fmtN(totalInc)}</td></tr></tbody></table>
+  <div style="font-size:10.5px;font-weight:700;margin-bottom:4px;margin-top:6px">ລາຍຈ່າຍ</div>
+  <table class="ie-sum"><thead><tr><th>ລາຍການ</th><th>ຈຳນວນ</th><th>ຄາບ</th><th>ເທົ່າ/ດ.</th></tr></thead>
+  <tbody>${rHtml(expRows)}<tr class="exp-tot"><td colspan="3">ລວມ</td><td class="amt">${fmtN(totalExp)}</td></tr></tbody></table>
+  ${noteSecIE}`;
+}
+
+function buildPageAssess(P,annR,n,totalInc,totalExp,netInc,emi,dscr,debtR,recTerm,maxLoan,totalInt,totalPay,incRows,expRows){
+  const dscrPct=Math.min((dscr/3)*100,100);
+  const barCol=dscr>=1.25?'#059669':dscr>=1?'#d97706':'#dc2626';
+  let vCls='v-warn',vT='— ໃສ່ຂໍ້ມູນ',vD='ກະລຸນາປ້ອນວົງເງິນ, ດອກ, ໄລຍະ, ລາຍຮັບ';
+  if(emi>0){
+    if(dscr>=1.25){vCls='v-pass';vT='✓ ສາມາດໃຫ້ກູ້ໄດ້';vD=`DSCR ${fmtN(dscr,2)} ≥ 1.25 | EMI ≈ ${fmtC(emi)}/ດ. | Debt Ratio ${fmtN(debtR,1)}%`;}
+    else if(dscr>=1){vCls='v-warn';vT='⚠ ຄວນຫຼຸດວົງເງິນ ຫຼື ຍືດໄລຍະ';vD=`DSCR ${fmtN(dscr,2)} < 1.25 | EMI ≈ ${fmtC(emi)}/ດ.`;}
+    else{vCls='v-fail';vT='✗ ບໍ່ຜ່ານ — ລາຍໄດ້ບໍ່ພຽງພໍ';vD=`DSCR ${fmtN(dscr,2)} < 1.0 | ສຸດທິ ${fmtC(netInc)} < EMI ${fmtC(emi)}`;}
+  }
+  function rHtml(rows){return rows.map(r=>`<tr><td>${r.lbl||'—'}</td><td class="amt">${fmtN(r.val)}</td><td style="text-align:center">${{monthly:'ດ.',daily:'ວ.',yearly:'ປ.'}[r.frq]}</td><td class="amt">${fmtN(r.mon)}</td></tr>`).join('')||'<tr><td colspan="4" style="text-align:center;color:#aaa;font-size:9px">—</td></tr>';}
+  const name=gv('f_applicant')||gv('f_coname')||'—';
+  const grace=loanType==='balloon'?(gi('a_grace')||0):0;
+  const ltLabel=loanType==='reducing'?'ຕົ້ນຫຼຸດດອກຫຼຸດ':`Balloon${grace>0?' (ປອດໜີ '+grace+' ດ.)':''}`;
+
+  const noteSecAssess = gv('f_note') ? '<div style="margin-top:5px;font-size:9.5px;border:1px solid #e5e7eb;padding:5px 8px;border-radius:4px"><b>ໝາຍເຫດ:</b> '+gv('f_note')+'</div>' : '';
+  document.getElementById('prev-assess').innerHTML=`
+  <div class="r-hdr"><div class="r-state">ສາທາລະນະລັດ ປະຊາທິປະໄຕ ປະຊາຊົນລາວ</div><div class="r-state">ສັນຕິພາບ ເອກະລາດ ປະຊາທິປະໄຕ ເອກະພາບ ວັດທະນະຖາວອນ</div>
+  <div class="r-div"></div><div class="r-title">ລາຍງານການປະເມີນສິນເຊື່ອ</div>
+  <div class="r-sub">Loan Feasibility Assessment — ທະນາຄານສົ່ງເສີມກະສິກຳ (APB)</div></div>
+  <div class="r-m3">
+    <div class="rbox"><div class="rbox-lbl">ຜູ້ກູ້</div><div class="rbox-val" style="font-size:10px">${name}</div></div>
+    <div class="rbox"><div class="rbox-lbl">ສາຂາ</div><div class="rbox-val" style="font-size:10px">${gv('f_branch')||'—'}</div></div>
+    <div class="rbox"><div class="rbox-lbl">ວັນທີ</div><div class="rbox-val" style="font-size:10px">${gv('f_date')||'—'}</div></div>
+  </div>
+  <div class="r-m3" style="margin-bottom:9px">
+    <div class="rbox"><div class="rbox-lbl">ວົງເງິນ</div><div class="rbox-val">${P?fmtC(P):'—'}</div></div>
+    <div class="rbox"><div class="rbox-lbl">ດອກ / ໄລຍະ</div><div class="rbox-val">${annR||'—'}% | ${n||'—'} ດ.</div></div>
+    <div class="rbox"><div class="rbox-lbl">ຮູບແບບ</div><div class="rbox-val" style="font-size:9.5px">${ltLabel}</div></div>
+  </div>
+  <div class="sc-grid">
+    <div class="sb sb-teal"><div class="sb-lbl">ລາຍໄດ້ສຸດທິ/ດ.</div><div class="sb-val" style="font-size:12px">${fmtC(netInc)}</div><div class="sb-sub">ຮັບ ${fmtN(totalInc)} | ຈ່າຍ ${fmtN(totalExp)}</div></div>
+    <div class="sb sb-blue"><div class="sb-lbl">EMI ຕ້ຳ/ດ.</div><div class="sb-val" style="font-size:12px">${emi?fmtC(emi):'—'}</div><div class="sb-sub">${ltLabel}</div></div>
+    <div class="sb ${dscr>=1.25?'sb-green':dscr>=1?'sb-amber':'sb-red'}"><div class="sb-lbl">DSCR</div><div class="sb-val">${emi>0?fmtN(dscr,2):'—'}</div><div class="sb-sub">≥ 1.25</div></div>
+    <div class="sb sb-amber"><div class="sb-lbl">Debt Ratio</div><div class="sb-val">${emi>0?fmtN(debtR,1)+'%':'—'}</div><div class="sb-sub">≤ 60%</div></div>
+  </div>
+  <div class="dbar-wrap">
+    <div class="dbar-lbl"><span>DSCR Gauge</span><span style="color:${barCol};font-weight:700">${emi>0?fmtN(dscr,2):'N/A'}</span></div>
+    <div class="dbar-bg"><div class="dbar-fill" style="width:${dscrPct}%;background:${barCol}"></div></div>
+    <div class="dbar-marks"><span>0</span><span>1.0</span><span>1.25✓</span><span>2.0</span><span>3.0+</span></div>
+  </div>
+  <div class="verdict ${vCls}"><div class="v-title">${vT}</div><div class="v-detail">${vD}</div></div>
+  <div class="rec-grid">
+    <div class="rec-box"><div class="rec-lbl">ໄລຍະທີ່ເໝາະ (DSCR≥1.25)</div><div class="rec-val">${recTerm}</div></div>
+    <div class="rec-box"><div class="rec-lbl">ວົງເງິນສູງສຸດ</div><div class="rec-val">${maxLoan?fmtC(Math.max(0,maxLoan)):'—'}</div></div>
+    <div class="rec-box"><div class="rec-lbl">ດອກເບ້ຍລວມ</div><div class="rec-val">${totalInt?fmtC(totalInt):'—'}</div></div>
+    <div class="rec-box"><div class="rec-lbl">ຊຳລະທັງໝົດ</div><div class="rec-val">${totalPay?fmtC(totalPay):'—'}</div></div>
+  </div>
+  <div class="hdiv"></div>
+  <div style="font-size:10px;font-weight:700;margin-bottom:4px">ລາຍຮັບ</div>
+  <table class="ie-sum"><thead><tr><th>ລາຍການ</th><th>ຈຳນວນ</th><th>ຄາບ</th><th>ເທົ່າ/ດ.</th></tr></thead>
+  <tbody>${rHtml(incRows)}<tr class="tot"><td colspan="3">ລວມ</td><td class="amt">${fmtN(totalInc)}</td></tr></tbody></table>
+  <div style="font-size:10px;font-weight:700;margin-bottom:4px;margin-top:5px">ລາຍຈ່າຍ</div>
+  <table class="ie-sum"><thead><tr><th>ລາຍການ</th><th>ຈຳນວນ</th><th>ຄາບ</th><th>ເທົ່າ/ດ.</th></tr></thead>
+  <tbody>${rHtml(expRows)}<tr class="exp-tot"><td colspan="3">ລວມ</td><td class="amt">${fmtN(totalExp)}</td></tr></tbody></table>
+  ${noteSecAssess}
+  <div class="r-disc">ເອກະສານນີ້ຈັດທຳເພື່ອປະກອບການພິຈາລະນາສິນເຊື່ອເບື້ອງຕົ້ນ ອີງຕາມຂໍ້ມູນທີ່ຜູ້ກູ້ສະໜອງ.</div>
+  <div class="sig-row">
+    <div class="sig-box"><div class="sig-name">ຜູ້ຮ່ວມ</div><div class="sig-line">ລົງນາມ ________</div></div>
+    <div class="sig-box"><div class="sig-name">ພນ. ສິນເຊື່ອ</div><div class="sig-line">ລົງນາມ ________</div></div>
+    <div class="sig-box"><div class="sig-name">ຫນ. ພະແນກ</div><div class="sig-line">ຮັບຮອງ ________</div></div>
+  </div>`;
+}
+
+function buildPageSched(sched,P,annR,n,totalInt,totalPay){
+  const pg=document.getElementById('prev-sched');
+  if(!sched.length){pg.innerHTML='<div style="text-align:center;padding:30px;color:#aaa">ໃສ່ວົງເງິນ, ດອກ, ໄລຍະ...</div>';return;}
+  const grace=loanType==='balloon'?(gi('a_grace')||0):0;
+  const intFreq=loanType==='balloon'?(parseInt(gv('a_int_freq')||'1')):1;
+  const bfreq=loanType==='balloon'?(gv('a_balloon_freq')||'12'):'—';
+  const bfLbl={'12':'ປີລະ 1 ຄັ້ງ','6':'6 ດ./ຄັ້ງ','3':'3 ດ./ຄັ້ງ','0':'ງວດທ້າຍ'};
+
+  // Date helper — compute payment date per installment
+  const startDateStr = gv('a_start_date');
+  function getInstallDate(installNum){
+    if(!startDateStr) return '';
+    const d = new Date(startDateStr);
+    d.setMonth(d.getMonth() + installNum - 1);
+    // ເດືອນ+ປີ ເທົ່ານັ້ນ
+    return d.toLocaleDateString('lo-LA',{year:'numeric',month:'long'});
+  }
+  const hasDate = !!startDateStr;
+  const colSpanEllipsis = hasDate ? 6 : 5;
+
+  const display=sched.length<=120?sched:[...sched.slice(0,60),{m:'…'},...sched.slice(-3)];
+  const rowHtml=display.map(row=>{
+    if(row.m==='…') return`<tr><td colspan="${colSpanEllipsis}" style="text-align:center;color:#aaa;padding:3px;font-size:9px">… ${sched.length-63} ງວດ …</td></tr>`;
+    let cls='';
+    if(row.type==='grace') cls='prow';
+    else if(row.type==='balloon'||row.type==='principal') cls='brow';
+    else if(row.type==='normal'&&loanType==='balloon'&&row.int>0) cls='grow';
+    const dateCell = hasDate
+      ? `<td style="text-align:center;color:#555;font-size:9px;padding:4px 3px;border:1px solid #e5e7eb">${getInstallDate(row.m)}</td>`
+      : '';
+    return`<tr class="${cls}">
+      <td>${row.m}${row.type==='balloon'?' ★':row.type==='grace'?' ⬡':row.type==='principal'?' ●':''}</td>
+      ${dateCell}
+      <td>${row.prin>0?fmtN(row.prin):'—'}</td>
+      <td>${row.int>0?fmtN(row.int):'—'}</td>
+      <td>${row.pay>0?fmtN(row.pay):'—'}</td>
+      <td>${fmtN(row.bal)}</td>
+    </tr>`;
+  }).join('');
+
+  const dateHeader = hasDate
+    ? `<th style="width:14%;border:1px solid #ccc;padding:5px 4px;font-size:9.5px;text-align:center">ວັນທີ່ຊຳລະ</th>`
+    : '';
+  const dateTotCell = hasDate
+    ? `<td style="text-align:center;font-weight:700;background:#e5f5f5;border-top:2px solid #005f5f;border:1px solid #ccc;padding:4px">—</td>`
+    : '';
+
+  const legend=loanType==='balloon'?`<div class="sch-sub">★ ງວດ Balloon (ຕົ້ນ+ດອກ) | ● ງວດຊຳລະຕົ້ນ | ⬡ ໄລຍະປອດໜີ (ດອກ)</div>`:'';
+  const meta=loanType==='balloon'?`<br><small>ຊຳລະຕົ້ນ: ${bfLbl[bfreq]||bfreq} | ດອກ: ທຸກ ${intFreq} ດ.${grace>0?' | ປອດໜີ: '+grace+' ດ.':''}</small>`:'';
+  const startNote = hasDate ? ` | ເລີ່ມ: ${new Date(startDateStr).toLocaleDateString('lo-LA',{year:'numeric',month:'long',day:'numeric'})}` : '';
+
+  pg.innerHTML=`
+  <div class="r-hdr" style="margin-bottom:8px">
+    <div class="r-title">ຕາຕະລາງງວດຊຳລະ</div>
+    <div class="r-sub">${gv('f_applicant')||gv('f_coname')||'—'} | ${fmtC(P)} | ${annR}%/ປີ | ${n} ງວດ${startNote}${meta}</div>
+  </div>
+  <div class="r-m3" style="margin-bottom:9px">
+    <div class="rbox"><div class="rbox-lbl">ວົງເງິນ</div><div class="rbox-val">${fmtC(P)}</div></div>
+    <div class="rbox"><div class="rbox-lbl">ດອກລວມ</div><div class="rbox-val">${fmtC(totalInt)}</div></div>
+    <div class="rbox"><div class="rbox-lbl">ຊຳລະທັງໝົດ</div><div class="rbox-val">${fmtC(totalPay)}</div></div>
+  </div>
+  <div class="sch-ttl">ຕາຕະລາງ (${curSym[currency]})</div>
+  <table class="sch-tbl" style="width:100%;border-collapse:collapse">
+    <thead style="display:table-header-group">
+      <tr style="background:#e5f5f5">
+        <th style="text-align:center;width:7%;border:1px solid #ccc;padding:5px 4px;font-size:9.5px">ງວດ</th>
+        ${dateHeader}
+        <th style="border:1px solid #ccc;padding:5px 4px;font-size:9.5px;text-align:right">ຕົ້ນທຶນ</th>
+        <th style="border:1px solid #ccc;padding:5px 4px;font-size:9.5px;text-align:right">ດອກເບ້ຍ</th>
+        <th style="border:1px solid #ccc;padding:5px 4px;font-size:9.5px;text-align:right">ຊຳລະ</th>
+        <th style="border:1px solid #ccc;padding:5px 4px;font-size:9.5px;text-align:right">ຍອດຄ້າງ</th>
+      </tr>
+    </thead>
+    <tbody>${rowHtml}</tbody>
+    <tfoot style="display:table-footer-group">
+      <tr class="tot-row">
+        <td style="text-align:center;font-weight:700;background:#e5f5f5;border-top:2px solid #005f5f;border:1px solid #ccc;padding:4px">ລວມ</td>
+        ${dateTotCell}
+        <td style="text-align:right;font-weight:700;background:#e5f5f5;border-top:2px solid #005f5f;border:1px solid #ccc;padding:4px">${fmtN(sched.reduce((s,r)=>s+r.prin,0))}</td>
+        <td style="text-align:right;font-weight:700;background:#e5f5f5;border-top:2px solid #005f5f;border:1px solid #ccc;padding:4px">${fmtN(totalInt)}</td>
+        <td style="text-align:right;font-weight:700;background:#e5f5f5;border-top:2px solid #005f5f;border:1px solid #ccc;padding:4px">${fmtN(totalPay)}</td>
+        <td style="text-align:right;font-weight:700;background:#e5f5f5;border-top:2px solid #005f5f;border:1px solid #ccc;padding:4px">—</td>
+      </tr>
+    </tfoot>
+  </table>
+  ${legend}
+  <div class="sig-row" style="margin-top:16px">
+    <div class="sig-box"><div class="sig-name">ຜູ້ກູ້</div><div class="sig-line">ລົງນາມ ________</div></div>
+    <div class="sig-box"><div class="sig-name">ພນ. ສິນເຊື່ອ</div><div class="sig-line">ລົງນາມ ________</div></div>
+    <div class="sig-box"><div class="sig-name">ຫນ. ພະແນກ</div><div class="sig-line">ຮັບຮອງ ________</div></div>
+  </div>`;
+}
+
+// ══════════════════════════════════════════
+//  SAVE / LOAD
+// ══════════════════════════════════════════
+function collectAll(){
+  const fields={};
+  document.querySelectorAll('#s0-form input:not(.ro),#s0-form select,#s0-form textarea').forEach(el=>{if(el.id)fields[el.id]=el.value;});
+  ['f_branch','f_date','f_note','a_amount','a_rate','a_term','a_balloon_freq','a_int_freq','a_grace','a_principal_mode','a_start_date','a_pay_freq'].forEach(id=>{const el=document.getElementById(id);if(el)fields[id]=el.value;});
+  const inc=[],exp=[];
+  document.querySelectorAll('#inc-tbody tr').forEach(tr=>{const id=tr.id.replace('ir_','');inc.push({lbl:gv('il_'+id),val:gv('iv_'+id),frq:gv('if_'+id)||'monthly'});});
+  document.querySelectorAll('#exp-tbody tr').forEach(tr=>{const id=tr.id.replace('er_','');exp.push({lbl:gv('el_'+id),val:gv('ev_'+id),frq:gv('ef_'+id)||'monthly'});});
+  const cfData = typeof collectCFData==='function' ? collectCFData() : null;
+  return{appType,currency,loanType,fields,inc,exp,cfData};
+}
+function doSave(){
+  localStorage.setItem('apb_v2',JSON.stringify(collectAll()));
+  showToast('💾 ບັນທຶກສຳເລັດ');
+}
+function loadSaved(){
+  // Legacy: kept for compatibility. New saves use per-user system.
+}
+function confirmClear(){
+  if(!confirm('ລ້າງຂໍ້ມູນໃນຟອມ? (ຂໍ້ມູນທີ່ບັນທຶກແລ້ວຍັງຄົງຢູ່)'))return;
+  location.reload();
+}
+function showToast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2500);}
+function doPDF(){
+  const el=curStep===2?document.getElementById('assess-wrap'):(curStep===0?document.getElementById('prev-s0'):document.getElementById('prev-s1'));
+  if(typeof html2pdf!=='undefined') html2pdf().set({margin:5,filename:'apb_sinxue.pdf',image:{type:'jpeg',quality:.98},html2canvas:{scale:2},jsPDF:{orientation:'portrait',unit:'mm',format:'a4'}}).from(el).save();
+  else window.print();
+}
+window.addEventListener('DOMContentLoaded',()=>{
+  document.getElementById('f_date').valueAsDate=new Date();
+  // default start date = today + 1 month
+  const sd=new Date();sd.setMonth(sd.getMonth()+1);
+  const sdEl=document.getElementById('a_start_date');
+  if(sdEl)sdEl.valueAsDate=sd;
+  addIncRow();addIncRow();addExpRow();addExpRow();
+  // default CF yearly rows
+  cfAddIncRow();cfAddIncRow();cfAddExpRow();cfAddExpRow();
+  // sync cur-inline labels for CF
+  document.querySelectorAll('.cur-inline').forEach(el=>el.textContent=curLblT[currency]);
+  // Check existing session
+  if(!checkSession()){
+    document.getElementById('userOverlay').style.display='flex';
+    // Enter key focus
+    setTimeout(()=>document.getElementById('u_user')?.focus(),100);
+  }
+});
+
+// ══════════════════════════════════════════
+//  USER SYSTEM (localStorage-based, multi-user)
+// ══════════════════════════════════════════
+let currentUser = null; // {username, displayName}
+let userMode = 'login'; // 'login' | 'register'
+
+const USER_DB_KEY = 'apb_users';
+const SESSION_KEY = 'apb_session';
+
+function getUserDB(){ try{return JSON.parse(localStorage.getItem(USER_DB_KEY))||{};}catch{return{};} }
+function saveUserDB(db){ localStorage.setItem(USER_DB_KEY, JSON.stringify(db)); }
+
+function toggleUserMode(){
+  userMode = userMode==='login'?'register':'login';
+  document.getElementById('uTitle').textContent = userMode==='login'?'ເຂົ້າສູ່ລະບົບ':'ສ້າງບັນຊີໃໝ່';
+  document.getElementById('uSubtitle').textContent = userMode==='login'?'ທະນາຄານສົ່ງເສີມກະສິກຳ — APB':'ກະລຸນາໃສ່ຂໍ້ມູນ';
+  document.getElementById('uSubmitBtn').textContent = userMode==='login'?'ເຂົ້າສູ່ລະບົບ':'ສ້າງບັນຊີ';
+  document.getElementById('uToggle').textContent = userMode==='login'?'ຍັງບໍ່ມີບັນຊີ? ສ້າງໃໝ່':'ມີບັນຊີແລ້ວ? ເຂົ້າສູ່ລະບົບ';
+  document.getElementById('u_name_wrap').style.display = userMode==='register'?'':'none';
+  document.getElementById('uErr').textContent='';
+}
+
+function userSubmit(){
+  const username = document.getElementById('u_user').value.trim().toLowerCase();
+  const password = document.getElementById('u_pass').value;
+  const displayName = document.getElementById('u_name').value.trim();
+  const err = document.getElementById('uErr');
+  
+  if(!username||!password){err.textContent='ກະລຸນາໃສ່ຊື່ຜູ້ໃຊ້ ແລະ ລະຫັດ';return;}
+  
+  const db = getUserDB();
+  
+  if(userMode==='register'){
+    if(username.length<3){err.textContent='ຊື່ຜູ້ໃຊ້ຕ້ອງມີ 3 ຕົວອັກສອນຂຶ້ນໄປ';return;}
+    if(password.length<4){err.textContent='ລະຫັດຜ່ານຕ້ອງມີ 4 ຕົວຂຶ້ນໄປ';return;}
+    if(db[username]){err.textContent='ຊື່ຜູ້ໃຊ້ນີ້ມີຢູ່ແລ້ວ';return;}
+    db[username]={password,displayName:displayName||username,saves:{}};
+    saveUserDB(db);
+    err.style.color='#059669';err.textContent='ສ້າງບັນຊີສຳເລັດ!';
+    setTimeout(()=>{err.style.color='#dc2626';userMode='login';userSubmit();},800);
+    return;
+  }
+  
+  // login
+  if(!db[username]){err.textContent='ບໍ່ພົບຊື່ຜູ້ໃຊ້';return;}
+  if(db[username].password!==password){err.textContent='ລະຫັດຜ່ານບໍ່ຖືກ';return;}
+  
+  loginSuccess(username, db[username].displayName);
+}
+
+function loginSuccess(username, displayName){
+  currentUser = {username, displayName};
+  localStorage.setItem(SESSION_KEY, JSON.stringify(currentUser));
+  document.getElementById('userOverlay').style.display='none';
+  document.getElementById('navUserInfo').style.display='flex';
+  document.getElementById('navUserName').textContent=displayName||username;
+  showToast('👋 ຍິນດີຕ້ອນຮັບ '+displayName);
+}
+
+function userLogout(){
+  if(!confirm('ອອກຈາກລະບົບ?'))return;
+  currentUser=null;
+  localStorage.removeItem(SESSION_KEY);
+  document.getElementById('navUserInfo').style.display='none';
+  document.getElementById('userOverlay').style.display='flex';
+  document.getElementById('u_user').value='';
+  document.getElementById('u_pass').value='';
+  document.getElementById('uErr').textContent='';
+}
+
+function userSkip(){
+  currentUser=null;
+  localStorage.removeItem(SESSION_KEY);
+  document.getElementById('userOverlay').style.display='none';
+  document.getElementById('navUserInfo').style.display='none';
+  showToast('ໃຊ້ໂດຍບໍ່ Login — ບັນທຶກຊົ່ວຄາວ');
+}
+
+function checkSession(){
+  const s=localStorage.getItem(SESSION_KEY);
+  if(!s)return false;
+  try{
+    const u=JSON.parse(s);
+    const db=getUserDB();
+    if(db[u.username]){loginSuccess(u.username,u.displayName);return true;}
+  }catch{}
+  return false;
+}
+
+// ── SAVE (per-user with name/date key) ──
+function doSave(){
+  const data=collectAll();
+  const name=data.fields?.f_applicant||data.fields?.f_coname||'ບໍ່ມີຊື່';
+  const date=new Date().toLocaleDateString('lo-LA');
+  const key='save_'+Date.now();
+  
+  if(currentUser){
+    // Save to user's account
+    const db=getUserDB();
+    if(!db[currentUser.username].saves) db[currentUser.username].saves={};
+    db[currentUser.username].saves[key]={
+      ...data,
+      _meta:{name,date,key,savedAt:new Date().toISOString()}
+    };
+    saveUserDB(db);
+    showToast('💾 ບັນທຶກໃນບັນຊີ: '+currentUser.displayName);
+  } else {
+    // Save to localStorage (anonymous)
+    const saves=JSON.parse(localStorage.getItem('apb_anon_saves')||'{}');
+    saves[key]={...data,_meta:{name,date,key,savedAt:new Date().toISOString()}};
+    localStorage.setItem('apb_anon_saves',JSON.stringify(saves));
+    showToast('💾 ບັນທຶກຊົ່ວຄາວ (ບໍ່ໄດ້ Login)');
+  }
+}
+
+// ── SAVES PANEL ──
+function openSaves(){
+  const panel=document.getElementById('savesBody');
+  let saves={};
+  
+  if(currentUser){
+    const db=getUserDB();
+    saves=db[currentUser.username]?.saves||{};
+  } else {
+    saves=JSON.parse(localStorage.getItem('apb_anon_saves')||'{}');
+  }
+  
+  const keys=Object.keys(saves).sort((a,b)=>b.localeCompare(a));
+  
+  if(!keys.length){
+    panel.innerHTML='<div class="saves-empty">ຍັງບໍ່ມີໄຟລ໌ທີ່ບັນທຶກ</div>';
+  } else {
+    panel.innerHTML=keys.map(k=>{
+      const s=saves[k];
+      const m=s._meta||{};
+      const P=s.fields?.f_amount||s.fields?.a_amount||'—';
+      const cur=s.currency||'LAK';
+      const Pfmt=P&&P!=='—'?parseInt(P).toLocaleString()+' '+cur:'—';
+      return `<div class="save-card">
+        <div class="save-card-title">${m.name||'—'}</div>
+        <div class="save-card-sub">${m.date||'—'} | ${s.appType==='ind'?'ບຸກຄົນ':'ນິຕິບຸກຄົນ'}</div>
+        <div class="save-card-val">ວົງເງິນ: ${Pfmt}</div>
+        <div class="save-card-btns">
+          <button class="sc-load" onclick="loadSaveKey('${k}')">📂 ໂຫຼດ</button>
+          <button class="sc-del" onclick="deleteSave('${k}')">🗑 ລຶບ</button>
+        </div>
+      </div>`;
+    }).join('');
+  }
+  document.getElementById('savesOverlay').style.display='flex';
+}
+
+function closeSaves(){document.getElementById('savesOverlay').style.display='none';}
+
+function loadSaveKey(key){
+  let saves={};
+  if(currentUser){const db=getUserDB();saves=db[currentUser.username]?.saves||{};}
+  else{saves=JSON.parse(localStorage.getItem('apb_anon_saves')||'{}');}
+  const data=saves[key];if(!data)return;
+  closeSaves();
+  // If different appType, rebuild
+  if(data.appType&&data.appType!==appType){
+    selectType(data.appType);
+    setTimeout(()=>{restoreData(data);},100);
+  } else {
+    restoreData(data);
+  }
+  showToast('📂 ໂຫຼດຂໍ້ມູນ: '+(data._meta?.name||'—'));
+}
+
+function deleteSave(key){
+  if(!confirm('ລຶບໄຟລ໌ນີ້?'))return;
+  if(currentUser){
+    const db=getUserDB();
+    delete db[currentUser.username].saves[key];
+    saveUserDB(db);
+  } else {
+    const saves=JSON.parse(localStorage.getItem('apb_anon_saves')||'{}');
+    delete saves[key];
+    localStorage.setItem('apb_anon_saves',JSON.stringify(saves));
+  }
+  openSaves(); // refresh
+}
+
+function restoreData(d){
+  if(d.currency){currency=d.currency;document.querySelectorAll('.ctab').forEach(b=>b.classList.toggle('on',b.dataset.cur===d.currency));}
+  if(d.loanType){loanType=d.loanType;document.querySelectorAll('.ttab').forEach(b=>b.classList.remove('on'));document.getElementById('ttab_'+(d.loanType==='reducing'?'r':'b'))?.classList.add('on');document.getElementById('opts-reducing').style.display=d.loanType==='reducing'?'':'none';document.getElementById('opts-balloon').style.display=d.loanType==='balloon'?'':'none';}
+  Object.keys(d.fields||{}).forEach(k=>{const el=document.getElementById(k);if(el&&!el.readOnly&&!el.classList.contains('ro'))el.value=d.fields[k]||'';});
+  document.getElementById('inc-tbody').innerHTML='';incCtr=0;
+  (d.inc||[]).forEach(r=>{addIncRow();const id='i'+(incCtr-1);document.getElementById('il_'+id).value=r.lbl;document.getElementById('iv_'+id).value=r.val;document.getElementById('if_'+id).value=r.frq;});
+  document.getElementById('exp-tbody').innerHTML='';expCtr=0;
+  (d.exp||[]).forEach(r=>{addExpRow();const id='e'+(expCtr-1);document.getElementById('el_'+id).value=r.lbl;document.getElementById('ev_'+id).value=r.val;document.getElementById('ef_'+id).value=r.frq;});
+  if(d.cfData&&d.cfData.ieMode){
+    ieMode=d.cfData.ieMode;
+    const mb=document.getElementById(ieMode==='fixed'?'mtab_fixed':'mtab_proj');
+    if(mb){document.querySelectorAll('.ie-mtab').forEach(b=>b.classList.remove('on'));mb.classList.add('on');document.getElementById('ie-fixed-section').style.display=ieMode==='fixed'?'':'none';document.getElementById('ie-proj-section').style.display=ieMode==='proj'?'':'none';}
+    // restore inc items
+    if(d.cfData.incItems&&d.cfData.incItems.length){
+      document.getElementById('cf-inc-tbody')&&(document.getElementById('cf-inc-tbody').innerHTML='');
+      cfIncCtr=0;
+      d.cfData.incItems.forEach(item=>{cfAddIncRow();const id='ci'+(cfIncCtr-1);
+        const l=document.getElementById('cil_'+id);if(l)l.value=item.lbl||'';
+        const q=document.getElementById('ciq_'+id);if(q)q.value=item.qty||'';
+        const p=document.getElementById('cip_'+id);if(p)p.value=item.price||'';
+        const v=document.getElementById('civ_'+id);if(v)v.value=item.val||0;
+        const g=document.getElementById('cig_'+id);if(g)g.value=item.growth||0;});
+    }
+    if(d.cfData.expItems&&d.cfData.expItems.length){
+      document.getElementById('cf-exp-tbody')&&(document.getElementById('cf-exp-tbody').innerHTML='');
+      cfExpCtr=0;
+      d.cfData.expItems.forEach(item=>{cfAddExpRow();const id='ce'+(cfExpCtr-1);
+        const l=document.getElementById('cel_'+id);if(l)l.value=item.lbl||'';
+        const q=document.getElementById('ceq_'+id);if(q)q.value=item.qty||'';
+        const p=document.getElementById('cep_'+id);if(p)p.value=item.price||'';
+        const v=document.getElementById('cev_'+id);if(v)v.value=item.val||0;
+        const g=document.getElementById('ceg_'+id);if(g)g.value=item.growth||0;});
+    }
+    if(ieMode==='proj') cfRebuild();
+  }
+  render();
+}
+// keyboard shortcut Enter on login
+document.addEventListener('keydown',e=>{
+  if(e.key==='Enter'&&document.getElementById('userOverlay')?.style.display!=='none') userSubmit();
+});
+
+
+// ══════════════════════════════════════════
+//  STEP 2: IE MODE + YEARLY CF ANALYSIS
+// ══════════════════════════════════════════
+let ieMode = 'fixed';
+let cfIncCtr = 0, cfExpCtr = 0;
+
+function setIEMode(mode, btn){
+  ieMode = mode;
+  document.querySelectorAll('.ie-mtab').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+  document.getElementById('ie-fixed-section').style.display = mode==='fixed' ? '' : 'none';
+  document.getElementById('ie-proj-section').style.display  = mode==='proj'  ? '' : 'none';
+  const title = document.getElementById('s1-prev-title');
+  if(title) title.textContent = mode==='proj' ? '📅 CF ລາຍປີ (Live)' : '📊 ສະຫຼຸບ (Live)';
+  if(mode==='proj'){ cfRebuild(); } else render();
+}
+
+// ── CF Yearly: add/remove rows (qty × price = value, editable) ──
+// Single flexible mode: % growth auto-fills, but all cells editable
+// cfRefillGrowth() = recalculate from % (button ↺)
+
+function cfCalcVal(id, prefix){
+  const qty = parseFloat(document.getElementById(prefix+'q_'+id)?.value)||0;
+  const prc = parseFloat(document.getElementById(prefix+'p_'+id)?.value)||0;
+  const valEl = document.getElementById(prefix+'v_'+id);
+  if(!valEl) return;
+  // Only auto-fill if value field not manually edited
+  if(qty > 0 && prc > 0 && !valEl.dataset.manual){
+    valEl.value = Math.round(qty*prc);
+  }
+  cfUpdateTotals();
+}
+
+function cfAddIncRow(){
+  const id='ci'+(cfIncCtr++);
+  const tb=document.getElementById('cf-inc-tbody');
+  if(!tb) return;
+  const tdSty = 'border:0.5px solid var(--color-border-tertiary);padding:2px 3px';
+  const inSty = 'width:100%;padding:3px 5px;border:none;font-size:11px;font-family:inherit;background:transparent;color:var(--color-text-primary)';
+  tb.insertAdjacentHTML('beforeend',`<tr id="cfir_${id}">
+    <td style="${tdSty}"><input id="cil_${id}" placeholder="ລາຍຮັບ..." style="${inSty}" oninput="cfUpdateTotals()"></td>
+    <td style="${tdSty}"><input type="number" id="ciq_${id}" placeholder="1" style="${inSty};text-align:right" oninput="cfCalcVal('${id}','ci')"></td>
+    <td style="${tdSty}"><input type="number" id="cip_${id}" placeholder="0" style="${inSty};text-align:right" oninput="cfCalcVal('${id}','ci')"></td>
+    <td style="${tdSty}"><input type="number" id="civ_${id}" placeholder="0" style="${inSty};text-align:right;background:var(--color-background-secondary)" oninput="this.dataset.manual='1';cfUpdateTotals()"></td>
+    <td style="${tdSty};text-align:right"><input type="number" id="cig_${id}" value="0" step="0.5" style="${inSty};text-align:right;width:50px"><span style="font-size:9px;color:var(--color-text-tertiary)">%</span></td>
+    <td style="${tdSty};text-align:center"><button class="btn-del" onclick="document.getElementById('cfir_${id}')?.remove();cfRebuild()">×</button></td>
+  </tr>`);
+  document.getElementById('cig_'+id)?.addEventListener('input', ()=>cfRebuild());
+  cfUpdateTotals();
+}
+
+function cfAddExpRow(){
+  const id='ce'+(cfExpCtr++);
+  const tb=document.getElementById('cf-exp-tbody');
+  if(!tb) return;
+  const tdSty = 'border:0.5px solid var(--color-border-tertiary);padding:2px 3px';
+  const inSty = 'width:100%;padding:3px 5px;border:none;font-size:11px;font-family:inherit;background:transparent;color:var(--color-text-primary)';
+  tb.insertAdjacentHTML('beforeend',`<tr id="cfer_${id}">
+    <td style="${tdSty}"><input id="cel_${id}" placeholder="ລາຍຈ່າຍ..." style="${inSty}" oninput="cfUpdateTotals()"></td>
+    <td style="${tdSty}"><input type="number" id="ceq_${id}" placeholder="1" style="${inSty};text-align:right" oninput="cfCalcVal('${id}','ce')"></td>
+    <td style="${tdSty}"><input type="number" id="cep_${id}" placeholder="0" style="${inSty};text-align:right" oninput="cfCalcVal('${id}','ce')"></td>
+    <td style="${tdSty}"><input type="number" id="cev_${id}" placeholder="0" style="${inSty};text-align:right;background:var(--color-background-secondary)" oninput="this.dataset.manual='1';cfUpdateTotals()"></td>
+    <td style="${tdSty};text-align:right"><input type="number" id="ceg_${id}" value="0" step="0.5" style="${inSty};text-align:right;width:50px"><span style="font-size:9px;color:var(--color-text-tertiary)">%</span></td>
+    <td style="${tdSty};text-align:center"><button class="btn-del" onclick="document.getElementById('cfer_${id}')?.remove();cfRebuild()">×</button></td>
+  </tr>`);
+  document.getElementById('ceg_'+id)?.addEventListener('input', ()=>cfRebuild());
+  cfUpdateTotals();
+}
+
+function cfUpdateTotals(){
+  let ti=0, te=0;
+  document.querySelectorAll('#cf-inc-tbody tr').forEach(tr=>{
+    const id=tr.id.replace('cfir_','');
+    ti+=parseFloat(document.getElementById('civ_'+id)?.value)||0;
+  });
+  document.querySelectorAll('#cf-exp-tbody tr').forEach(tr=>{
+    const id=tr.id.replace('cfer_','');
+    te+=parseFloat(document.getElementById('cev_'+id)?.value)||0;
+  });
+  const incEl=document.getElementById('cf-inc-total');
+  const expEl=document.getElementById('cf-exp-total');
+  if(incEl) incEl.textContent=Math.round(ti).toLocaleString()+' '+curSym[currency];
+  if(expEl) expEl.textContent=Math.round(te).toLocaleString()+' '+curSym[currency];
+  cfRebuild();
+}
+
+// ── Get CF items from tables (with qty×price support) ──
+function cfGetIncItems(){
+  const items=[];
+  document.querySelectorAll('#cf-inc-tbody tr').forEach(tr=>{
+    const id=tr.id.replace('cfir_','');
+    items.push({
+      lbl: gv('cil_'+id),
+      qty: parseFloat(gv('ciq_'+id))||0,
+      price: parseFloat(gv('cip_'+id))||0,
+      val: parseFloat(gv('civ_'+id))||0,
+      growth: parseFloat(gv('cig_'+id))||0
+    });
+  });
+  return items;
+}
+function cfGetExpItems(){
+  const items=[];
+  document.querySelectorAll('#cf-exp-tbody tr').forEach(tr=>{
+    const id=tr.id.replace('cfer_','');
+    items.push({
+      lbl: gv('cel_'+id),
+      qty: parseFloat(gv('ceq_'+id))||0,
+      price: parseFloat(gv('cep_'+id))||0,
+      val: parseFloat(gv('cev_'+id))||0,
+      growth: parseFloat(gv('ceg_'+id))||0
+    });
+  });
+  return items;
+}
+
+// ── Loan params + schedule ──
+function cfGetLoanParams(){
+  const P    = gn('a_amount')||gn('f_amount');
+  const annR = gn('a_rate')||gn('f_rate');
+  const termM= gi('a_term')||gi('f_term');
+  const termY= Math.max(1, Math.ceil(termM/12));
+  const payFreq = parseInt(gv('a_pay_freq')||'12'); // times per year
+  const startDate = gv('a_start_date')||'';
+  const r    = annR/100;
+  const nInstall = termM; // monthly installments count base
+  // Annual DS (principal+interest per year)
+  const annDS = (r>0 && termY>0)
+    ? P*(r*Math.pow(1+r,termY))/(Math.pow(1+r,termY)-1)
+    : (termY>0 ? P/termY : 0);
+  return {P, annR, termM, termY, r, annDS, payFreq, startDate};
+}
+
+// ── Update schedule note + installments display ──
+function cfUpdateScheduleNote(){
+  const {termM, termY, payFreq, startDate} = cfGetLoanParams();
+  const totalInstall = termM; // always monthly base
+  const el = document.getElementById('a_total_installments');
+  const note = document.getElementById('schedule-note');
+  const freqLabel = {12:'ທຸກເດືອນ', 4:'ທຸກ 3 ເດືອນ', 2:'ທຸກ 6 ເດືອນ', 1:'ທຸກປີ'}[payFreq]||'';
+  if(el) el.value = totalInstall+' ງວດ ('+termY+' ປີ)';
+  if(note){
+    let dateNote = '';
+    if(startDate){
+      const d = new Date(startDate);
+      dateNote = ' | ເລີ່ມ: '+d.toLocaleDateString('lo-LA',{year:'numeric',month:'long',day:'numeric'});
+    }
+    note.textContent = totalInstall+' ງວດ × '+freqLabel+' = '+termY+' ປີ'+dateNote;
+  }
+}
+
+// ── Build yearly CF rows ──
+function cfBuildRows(){
+  const {termY} = cfGetLoanParams();
+  const incItems = cfGetIncItems();
+  const expItems = cfGetExpItems();
+  const rows = [];
+  for(let yr=1; yr<=termY; yr++){
+    // Check if manual override in table
+    const manRevEl = document.getElementById('cf_rev_'+yr);
+    const manExpEl = document.getElementById('cf_exp_'+yr);
+    let rev, exp;
+    if(manRevEl && manExpEl){
+      rev = parseFloat(manRevEl.value)||0;
+      exp = parseFloat(manExpEl.value)||0;
+    } else {
+      rev = incItems.reduce((s,item)=>s+item.val*Math.pow(1+item.growth/100,yr-1),0);
+      exp = expItems.reduce((s,item)=>s+item.val*Math.pow(1+item.growth/100,yr-1),0);
+    }
+    rows.push({yr, rev, exp, net:rev-exp});
+  }
+  return rows;
+}
+
+// ── Refill table from growth rates ──
+function cfRefillGrowth(){
+  const {termY} = cfGetLoanParams();
+  const incItems = cfGetIncItems();
+  const expItems = cfGetExpItems();
+  for(let yr=1; yr<=termY; yr++){
+    const re=document.getElementById('cf_rev_'+yr);
+    const ee=document.getElementById('cf_exp_'+yr);
+    if(re) re.value=Math.round(incItems.reduce((s,i)=>s+i.val*Math.pow(1+i.growth/100,yr-1),0));
+    if(ee) ee.value=Math.round(expItems.reduce((s,i)=>s+i.val*Math.pow(1+i.growth/100,yr-1),0));
+  }
+  cfUpdateDSCR(); cfBuildPreview();
+}
+
+// ── Rebuild yearly table ──
+function cfRebuild(){
+  if(ieMode !== 'proj') return;
+  cfUpdateTotals_silent();
+  cfUpdateScheduleNote();
+  const {termY} = cfGetLoanParams();
+  const incItems = cfGetIncItems();
+  const expItems = cfGetExpItems();
+  const tbody = document.getElementById('cf-yr-tbody');
+  if(!tbody) return;
+
+  const existing = {};
+  for(let yr=1; yr<=60; yr++){
+    const re=document.getElementById('cf_rev_'+yr);
+    const ee=document.getElementById('cf_exp_'+yr);
+    if(re||ee) existing[yr]={rev:re?parseFloat(re.value)||null:null, exp:ee?parseFloat(ee.value)||null:null};
+  }
+
+  tbody.innerHTML='';
+  const inSty = 'width:100%;padding:4px 6px;border:none;font-size:11px;font-family:inherit;text-align:right;color:var(--color-text-primary)';
+  for(let yr=1; yr<=termY; yr++){
+    // Always auto-fill from growth; keep existing manual value if present
+    const autoRev = Math.round(incItems.reduce((s,i)=>s+i.val*Math.pow(1+i.growth/100,yr-1),0));
+    const autoExp = Math.round(expItems.reduce((s,i)=>s+i.val*Math.pow(1+i.growth/100,yr-1),0));
+    const defRev = existing[yr]?.rev ?? autoRev;
+    const defExp = existing[yr]?.exp ?? autoExp;
+    const net=defRev-defExp;
+    const nc=net>=0?'#27500A':'#A32D2D';
+    tbody.insertAdjacentHTML('beforeend',`<tr id="cf_row_${yr}">
+      <td style="text-align:center;font-weight:700;font-size:11px;border:0.5px solid var(--color-border-tertiary);padding:4px 6px;background:var(--color-background-secondary)">ປີ ${yr}</td>
+      <td style="border:0.5px solid var(--color-border-tertiary);padding:2px 3px">
+        <input type="number" id="cf_rev_${yr}" value="${defRev}"
+          style="${inSty};background:var(--color-background-primary)" oninput="cfUpdateRow(${yr})">
+      </td>
+      <td style="border:0.5px solid var(--color-border-tertiary);padding:2px 3px">
+        <input type="number" id="cf_exp_${yr}" value="${defExp}"
+          style="${inSty};background:var(--color-background-primary)" oninput="cfUpdateRow(${yr})">
+      </td>
+      <td id="cf_net_${yr}" style="text-align:right;font-weight:700;font-size:11px;border:0.5px solid var(--color-border-tertiary);padding:4px 8px;color:${nc}">${Math.round(net).toLocaleString()}</td>
+    </tr>`);
+  }
+  cfUpdateDSCR(); cfBuildPreview();
+}
+
+function cfUpdateTotals_silent(){
+  let ti=0, te=0;
+  document.querySelectorAll('#cf-inc-tbody tr').forEach(tr=>{
+    const id=tr.id.replace('cfir_','');
+    ti+=parseFloat(gv('civ_'+id))||0;
+  });
+  document.querySelectorAll('#cf-exp-tbody tr').forEach(tr=>{
+    const id=tr.id.replace('cfer_','');
+    te+=parseFloat(gv('cev_'+id))||0;
+  });
+  const ie=document.getElementById('cf-inc-total');
+  const ee=document.getElementById('cf-exp-total');
+  if(ie) ie.textContent=Math.round(ti).toLocaleString()+' '+curSym[currency];
+  if(ee) ee.textContent=Math.round(te).toLocaleString()+' '+curSym[currency];
+}
+
+function cfUpdateRow(yr){
+  const rev=parseFloat(document.getElementById('cf_rev_'+yr)?.value)||0;
+  const exp=parseFloat(document.getElementById('cf_exp_'+yr)?.value)||0;
+  const net=rev-exp;
+  const el=document.getElementById('cf_net_'+yr);
+  if(el){el.textContent=Math.round(net).toLocaleString();el.style.color=net>=0?'#27500A':'#A32D2D';}
+  cfUpdateDSCR(); cfBuildPreview();
+}
+
+// ── DSCR summary ──
+function cfUpdateDSCR(){
+  const {P,annR,annDS,termY,payFreq,startDate}=cfGetLoanParams();
+  const div=document.getElementById('cf-dscr-summary');
+  if(!div) return;
+  if(!P||!annR){div.innerHTML='<div style="text-align:center;color:var(--color-text-tertiary);font-size:12px;padding:12px">ໃສ່ ວົງເງິນ, ດອກ, ໄລຍະ ໃນ Step 1 ກ່ອນ</div>';return;}
+
+  const rows=cfBuildRows();
+  const dscrCov=1.25;
+  let allPass=true, minDSCR=Infinity, sumDSCR=0;
+
+  // Compute payment date for each year
+  function getYearDate(yr){
+    if(!startDate) return 'ປີ '+yr;
+    const d=new Date(startDate);
+    d.setFullYear(d.getFullYear()+yr-1);
+    return d.toLocaleDateString('lo-LA',{year:'numeric',month:'long'});
+  }
+
+  const rowsHtml=rows.map(row=>{
+    const dscr=annDS>0?row.net/annDS:0;
+    if(dscr<dscrCov) allPass=false;
+    minDSCR=Math.min(minDSCR,dscr); sumDSCR+=dscr;
+    const dc=dscr>=dscrCov?'#27500A':dscr>=1?'#854F0B':'#A32D2D';
+    const db=dscr>=dscrCov?'#EAF3DE':dscr>=1?'#FAEEDA':'#FCEBEB';
+    return `<tr>
+      <td style="text-align:center;font-weight:700;padding:4px 6px;border:0.5px solid var(--color-border-tertiary);font-size:11px">ປີ ${row.yr}</td>
+      <td style="text-align:center;padding:4px 6px;border:0.5px solid var(--color-border-tertiary);font-size:10px;color:var(--color-text-secondary)">${getYearDate(row.yr)}</td>
+      <td style="text-align:right;padding:4px 6px;border:0.5px solid var(--color-border-tertiary);font-size:10.5px">${Math.round(row.rev).toLocaleString()}</td>
+      <td style="text-align:right;padding:4px 6px;border:0.5px solid var(--color-border-tertiary);font-size:10.5px;color:#A32D2D">${Math.round(row.exp).toLocaleString()}</td>
+      <td style="text-align:right;padding:4px 6px;border:0.5px solid var(--color-border-tertiary);font-size:10.5px;font-weight:700;color:${row.net>=0?'#27500A':'#A32D2D'}">${Math.round(row.net).toLocaleString()}</td>
+      <td style="text-align:right;padding:4px 6px;border:0.5px solid var(--color-border-tertiary);font-size:10.5px">${Math.round(annDS).toLocaleString()}</td>
+      <td style="text-align:center;padding:4px 6px;border:0.5px solid var(--color-border-tertiary);font-weight:700;font-size:12px;background:${db};color:${dc}">${dscr.toFixed(2)}× ${dscr>=dscrCov?'✓':'✗'}</td>
+    </tr>`;
+  }).join('');
+
+  const avgDSCR=rows.length?sumDSCR/rows.length:0;
+  const vOk=minDSCR>=dscrCov, vWarn=!vOk&&minDSCR>=1;
+  const vc=vOk?'#27500A':vWarn?'#854F0B':'#A32D2D', vb=vOk?'#EAF3DE':vWarn?'#FAEEDA':'#FCEBEB';
+  const freqLbl={12:'ທຸກເດືອນ',4:'ທຸກ 3 ດ.',2:'ທຸກ 6 ດ.',1:'ທຸກປີ'}[payFreq]||payFreq+' ຄັ້ງ/ປີ';
+  const dateNote=startDate?(' | ເລີ່ມ: '+new Date(startDate).toLocaleDateString('lo-LA',{year:'numeric',month:'long',day:'numeric'})):'';
+
+  div.innerHTML=`
+  <div style="border-radius:var(--border-radius-md);padding:8px 12px;background:${vb};border-left:3px solid ${vc};margin-bottom:10px">
+    <div style="font-size:12px;font-weight:700;color:${vc};margin-bottom:2px">${vOk?'✓ ທຸກປີຜ່ານ — ສາມາດໃຫ້ກູ້ໄດ້':vWarn?'⚠ ບາງປີ DSCR ຕ່ຳ — ພິຈາລະນາລະວັງ':'✗ ບາງປີ DSCR < 1.0 — ລາຍໄດ້ຍັງບໍ່ພຽງພໍ'}</div>
+    <div style="font-size:10.5px;color:${vc};line-height:1.6">
+      DSCR ສະເລ່ຍ: ${avgDSCR.toFixed(2)}× | DSCR ຕ່ຳສຸດ: ${minDSCR===Infinity?'—':minDSCR.toFixed(2)+'×'} | DS ລາຍປີ: ${Math.round(annDS).toLocaleString()} ${curSym[currency]} | ງວດ: ${freqLbl}${dateNote}
+    </div>
+  </div>
+  <div style="overflow-x:auto">
+  <table style="width:100%;border-collapse:collapse;font-size:11px;min-width:520px">
+    <thead><tr style="background:var(--color-background-secondary)">
+      <th style="padding:5px 6px;border:0.5px solid var(--color-border-tertiary);font-size:10px;text-align:center">ປີ</th>
+      <th style="padding:5px 6px;border:0.5px solid var(--color-border-tertiary);font-size:10px;text-align:center">ວັນທີ</th>
+      <th style="padding:5px 8px;border:0.5px solid var(--color-border-tertiary);font-size:10px;text-align:right">ລາຍຮັບ/ປີ</th>
+      <th style="padding:5px 8px;border:0.5px solid var(--color-border-tertiary);font-size:10px;text-align:right">ລາຍຈ່າຍ/ປີ</th>
+      <th style="padding:5px 8px;border:0.5px solid var(--color-border-tertiary);font-size:10px;text-align:right">ສຸດທິ/ປີ<br><span style="font-weight:400;color:var(--color-text-tertiary)">(Net)</span></th>
+      <th style="padding:5px 8px;border:0.5px solid var(--color-border-tertiary);font-size:10px;text-align:right">DS/ປີ<br><span style="font-weight:400;color:var(--color-text-tertiary)">(ຊຳລະໜີ້)</span></th>
+      <th style="padding:5px 8px;border:0.5px solid var(--color-border-tertiary);font-size:10px;text-align:center">DSCR<br><span style="font-weight:400;color:var(--color-text-tertiary)">(ອັດຕາ)</span></th>
+    </tr></thead>
+    <tbody>${rowsHtml}</tbody>
+    <tfoot><tr style="background:var(--color-background-secondary);font-weight:700">
+      <td colspan="2" style="padding:5px 6px;border:0.5px solid var(--color-border-tertiary);font-size:10px;text-align:center">ສະເລ່ຍ</td>
+      <td style="padding:5px 8px;border:0.5px solid var(--color-border-tertiary);text-align:right;font-size:10.5px">${Math.round(rows.reduce((s,r)=>s+r.rev,0)/rows.length).toLocaleString()}</td>
+      <td style="padding:5px 8px;border:0.5px solid var(--color-border-tertiary);text-align:right;font-size:10.5px">${Math.round(rows.reduce((s,r)=>s+r.exp,0)/rows.length).toLocaleString()}</td>
+      <td style="padding:5px 8px;border:0.5px solid var(--color-border-tertiary);text-align:right;font-size:10.5px">${Math.round(rows.reduce((s,r)=>s+r.net,0)/rows.length).toLocaleString()}</td>
+      <td style="padding:5px 8px;border:0.5px solid var(--color-border-tertiary);text-align:right;font-size:10.5px">${Math.round(annDS).toLocaleString()}</td>
+      <td style="padding:5px 8px;border:0.5px solid var(--color-border-tertiary);text-align:center;font-size:12px;font-weight:700;color:${vc};background:${vb}">${avgDSCR.toFixed(2)}×</td>
+    </tfoot>
+  </table>
+  </div>
+  <div style="margin-top:7px;font-size:10px;color:var(--color-text-secondary);line-height:1.7">
+    <b>DSCR</b> (Debt Service Coverage Ratio — ອັດຕາສ່ວນຄວາມສາມາດຊຳລະໜີ້) = ສຸດທິ/ປີ ÷ ການຊຳລະໜີ້/ປີ<br>
+    ≥ 1.25× = ດີ | 1.0–1.25× = ລະວັງ | &lt; 1.0× = ລາຍໄດ້ບໍ່ພໍ
+  </div>`;
+}
+
+// ── Preview page ──
+function cfBuildPreview(){
+  if(ieMode!=='proj') return;
+  const pg=document.getElementById('prev-s1'); if(!pg) return;
+  const {P,annR,annDS,termY,termM,payFreq,startDate}=cfGetLoanParams();
+  const rows=cfBuildRows();
+  const name=gv('f_applicant')||gv('f_coname')||'—';
+  if(!P||!annR){pg.innerHTML='<div style="text-align:center;padding:30px;color:#aaa">ໃສ່ວົງເງິນ ແລະ ດອກເບ້ຍ ໃນ Step 1 ກ່ອນ</div>';return;}
+
+  const dscrCov=1.25;
+  let allPass=true, minDSCR=Infinity, sumDSCR=0;
+  const freqLbl={12:'ທຸກເດືອນ',4:'ທຸກ 3 ດ.',2:'ທຸກ 6 ດ.',1:'ທຸກປີ'}[payFreq]||'';
+  const dateStr=startDate?new Date(startDate).toLocaleDateString('lo-LA',{year:'numeric',month:'long',day:'numeric'}):'—';
+
+  function getYearDate(yr){
+    if(!startDate) return '—';
+    const d=new Date(startDate);d.setFullYear(d.getFullYear()+yr-1);
+    return d.toLocaleDateString('lo-LA',{year:'numeric',month:'long'});
+  }
+
+  const rHtml=rows.map(row=>{
+    const dscr=annDS>0?row.net/annDS:0;
+    if(dscr<dscrCov) allPass=false;
+    minDSCR=Math.min(minDSCR,dscr); sumDSCR+=dscr;
+    const dc=dscr>=dscrCov?'#27500A':dscr>=1?'#854F0B':'#A32D2D';
+    const db=dscr>=dscrCov?'#EAF3DE':dscr>=1?'#FAEEDA':'#FCEBEB';
+    return `<tr>
+      <td style="text-align:center;font-weight:700;padding:3px 5px;border:1px solid #ddd;font-size:10px">ປີ ${row.yr}</td>
+      <td style="text-align:center;padding:3px 5px;border:1px solid #ddd;font-size:9.5px;color:#888">${getYearDate(row.yr)}</td>
+      <td style="text-align:right;padding:3px 5px;border:1px solid #ddd;font-size:10px">${Math.round(row.rev).toLocaleString()}</td>
+      <td style="text-align:right;padding:3px 5px;border:1px solid #ddd;font-size:10px;color:#A32D2D">${Math.round(row.exp).toLocaleString()}</td>
+      <td style="text-align:right;padding:3px 5px;border:1px solid #ddd;font-size:10px;font-weight:700;color:${row.net>=0?'#27500A':'#A32D2D'}">${Math.round(row.net).toLocaleString()}</td>
+      <td style="text-align:right;padding:3px 5px;border:1px solid #ddd;font-size:10px">${Math.round(annDS).toLocaleString()}</td>
+      <td style="text-align:center;padding:3px 5px;border:1px solid #ddd;font-size:10.5px;font-weight:700;background:${db};color:${dc}">${dscr.toFixed(2)}× ${dscr>=dscrCov?'✓':'✗'}</td>
+    </tr>`;
+  }).join('');
+
+  const avgDSCR=rows.length?sumDSCR/rows.length:0;
+  const vOk=minDSCR>=dscrCov, vWarn=!vOk&&minDSCR>=1;
+  const vc=vOk?'#27500A':vWarn?'#854F0B':'#A32D2D', vb=vOk?'#f0fdf4':vWarn?'#fffbeb':'#fef2f2';
+
+  pg.innerHTML=`
+  <div style="text-align:center;margin-bottom:9px;padding-bottom:7px;border-bottom:2px solid #555">
+    <div style="font-size:9px;font-weight:700;line-height:1.9">ສາທາລະນະລັດ ປະຊາທິປະໄຕ ປະຊາຊົນລາວ — ສັນຕິພາບ ເອກະລາດ ປະຊາທິປະໄຕ ເອກະພາບ ວັດທະນະຖາວອນ</div>
+    <div style="width:50px;border-bottom:1.5px solid #111;margin:3px auto 5px"></div>
+    <div style="font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.5px">ວິເຄາະກະແສເງິນສົດ ລາຍປີ</div>
+    <div style="font-size:9px;color:#555;margin-top:2px">ທສກ APB | ${gv('f_date')||'—'}</div>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:5px;margin-bottom:8px">
+    <div style="border:1px solid #ddd;border-radius:3px;padding:4px 6px;background:#fafafa"><div style="font-size:7.5px;color:#888;font-weight:700;text-transform:uppercase">ຜູ້ກູ້</div><div style="font-size:10px;font-weight:700;color:#005f5f">${name}</div></div>
+    <div style="border:1px solid #ddd;border-radius:3px;padding:4px 6px;background:#fafafa"><div style="font-size:7.5px;color:#888;font-weight:700;text-transform:uppercase">ວົງເງິນ</div><div style="font-size:10px;font-weight:700;color:#005f5f">${Math.round(P).toLocaleString()} ${curSym[currency]}</div></div>
+    <div style="border:1px solid #ddd;border-radius:3px;padding:4px 6px;background:#fafafa"><div style="font-size:7.5px;color:#888;font-weight:700;text-transform:uppercase">ໄລຍະ / ງວດ</div><div style="font-size:10px;font-weight:700;color:#005f5f">${termM} ດ. | ${freqLbl}</div></div>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-bottom:8px">
+    <div style="border-radius:4px;padding:7px;text-align:center;background:${vb}">
+      <div style="font-size:8px;font-weight:700;text-transform:uppercase;color:${vc};margin-bottom:2px">DSCR ສະເລ່ຍ</div>
+      <div style="font-size:18px;font-weight:700;color:${vc}">${avgDSCR.toFixed(2)}×</div>
+      <div style="font-size:8px;color:${vc};opacity:.7">ເກນ ≥ 1.25×</div>
+    </div>
+    <div style="border-radius:4px;padding:7px;text-align:center;background:${minDSCR>=dscrCov?'#EAF3DE':minDSCR>=1?'#FAEEDA':'#FCEBEB'}">
+      <div style="font-size:8px;font-weight:700;text-transform:uppercase;color:${minDSCR>=dscrCov?'#27500A':minDSCR>=1?'#854F0B':'#A32D2D'};margin-bottom:2px">DSCR ຕ່ຳສຸດ</div>
+      <div style="font-size:18px;font-weight:700;color:${minDSCR>=dscrCov?'#27500A':minDSCR>=1?'#854F0B':'#A32D2D'}">${minDSCR===Infinity?'—':minDSCR.toFixed(2)+'×'}</div>
+    </div>
+    <div style="border-radius:4px;padding:7px;text-align:center;background:#E6F1FB">
+      <div style="font-size:8px;font-weight:700;text-transform:uppercase;color:#0C447C;margin-bottom:2px">DS/ປີ (ຊຳລະ)</div>
+      <div style="font-size:14px;font-weight:700;color:#0C447C">${Math.round(annDS).toLocaleString()}</div>
+    </div>
+  </div>
+  <div style="border-radius:4px;padding:7px 10px;border-left:3px solid ${vc};background:${vb};margin-bottom:8px">
+    <div style="font-size:11px;font-weight:700;color:${vc};margin-bottom:2px">${vOk?'✓ ສາມາດໃຫ້ກູ້ໄດ້':vWarn?'⚠ ຄວນພິຈາລະນາ':'✗ ບໍ່ຜ່ານ'}</div>
+    <div style="font-size:9.5px;color:${vc}">ວັນທີ່ເລີ່ມ: ${dateStr} | ງວດ: ${freqLbl} | ${termM} ງວດ (${termY} ປີ)</div>
+  </div>
+  <table style="width:100%;border-collapse:collapse;font-size:10px">
+    <thead><tr style="background:#f3f4f6">
+      <th style="padding:4px 5px;border:1px solid #ddd;font-size:9px;text-align:center">ປີ</th>
+      <th style="padding:4px 5px;border:1px solid #ddd;font-size:9px;text-align:center">ວັນທີ</th>
+      <th style="padding:4px 6px;border:1px solid #ddd;font-size:9px;text-align:right">ລາຍຮັບ/ປີ</th>
+      <th style="padding:4px 6px;border:1px solid #ddd;font-size:9px;text-align:right">ລາຍຈ່າຍ/ປີ</th>
+      <th style="padding:4px 6px;border:1px solid #ddd;font-size:9px;text-align:right">ສຸດທິ/ປີ</th>
+      <th style="padding:4px 6px;border:1px solid #ddd;font-size:9px;text-align:right">DS/ປີ</th>
+      <th style="padding:4px 6px;border:1px solid #ddd;font-size:9px;text-align:center">DSCR</th>
+    </tr></thead>
+    <tbody>${rHtml}</tbody>
+    <tfoot><tr style="background:#f3f4f6;font-weight:700">
+      <td colspan="2" style="padding:4px 5px;border:1px solid #ddd;font-size:9px;text-align:center">ສະເລ່ຍ</td>
+      <td style="padding:4px 6px;border:1px solid #ddd;font-size:10px;text-align:right">${Math.round(rows.reduce((s,r)=>s+r.rev,0)/rows.length).toLocaleString()}</td>
+      <td style="padding:4px 6px;border:1px solid #ddd;font-size:10px;text-align:right">${Math.round(rows.reduce((s,r)=>s+r.exp,0)/rows.length).toLocaleString()}</td>
+      <td style="padding:4px 6px;border:1px solid #ddd;font-size:10px;text-align:right">${Math.round(rows.reduce((s,r)=>s+r.net,0)/rows.length).toLocaleString()}</td>
+      <td style="padding:4px 6px;border:1px solid #ddd;font-size:10px;text-align:right">${Math.round(annDS).toLocaleString()}</td>
+      <td style="padding:4px 6px;border:1px solid #ddd;text-align:center;font-size:11px;font-weight:700;color:${vc};background:${vb}">${avgDSCR.toFixed(2)}×</td>
+    </tfoot>
+  </table>
+  <div style="margin-top:5px;font-size:8px;color:#888">DSCR = ສຸດທິ/ປີ ÷ DS/ປີ | ≥1.25× ດີ | 1.0-1.25× ລະວັງ | &lt;1.0× ບໍ່ພໍ</div>
+  <div style="font-size:8.5px;text-align:justify;line-height:1.5;color:#444;border-top:1px solid #ddd;padding-top:5px;margin-top:8px">ວິເຄາະອີງໃສ່ຂໍ້ມູນທີ່ຜູ້ກູ້ສະໜອງ.</div>
+  <div style="display:flex;justify-content:space-between;margin-top:12px">
+    <div style="text-align:center;min-width:100px"><div style="font-size:9px;font-weight:700">ຜູ້ວິເຄາະ</div><div style="border-top:1px solid #333;margin-top:20px;padding-top:2px;font-size:8.5px">ລົງນາມ ________</div></div>
+    <div style="text-align:center;min-width:100px"><div style="font-size:9px;font-weight:700">ພະນັກງານສິນເຊື່ອ</div><div style="border-top:1px solid #333;margin-top:20px;padding-top:2px;font-size:8.5px">ລົງນາມ ________</div></div>
+    <div style="text-align:center;min-width:100px"><div style="font-size:9px;font-weight:700">ຫົວໜ້າພະແນກ</div><div style="border-top:1px solid #333;margin-top:20px;padding-top:2px;font-size:8.5px">ຮັບຮອງ ________</div></div>
+  </div>`;
+}
+
+// ── Hook into render() for proj mode ──
+// called from render() when step===1
+function ieStepRender(incRows,expRows,totalInc,totalExp,netInc){
+  if(ieMode==='fixed'){
+    buildPageIE(incRows,expRows,totalInc,totalExp,netInc);
+  } else {
+    cfRebuild();
+  }
+}
+
+// ── Collect CF data for saving ──
+function collectCFData(){
+  const {termY}=cfGetLoanParams();
+  const manualRows=[];
+  for(let yr=1;yr<=termY;yr++){
+    manualRows.push({
+      rev: parseFloat(document.getElementById('cf_rev_'+yr)?.value)||0,
+      exp: parseFloat(document.getElementById('cf_exp_'+yr)?.value)||0
+    });
+  }
+  const incItems=[]; const expItems=[];
+  document.querySelectorAll('#cf-inc-tbody tr').forEach(tr=>{
+    const id=tr.id.replace('cfir_','');
+    incItems.push({lbl:gv('cil_'+id),qty:gv('ciq_'+id),price:gv('cip_'+id),val:gv('civ_'+id),growth:gv('cig_'+id)});
+  });
+  document.querySelectorAll('#cf-exp-tbody tr').forEach(tr=>{
+    const id=tr.id.replace('cfer_','');
+    expItems.push({lbl:gv('cel_'+id),qty:gv('ceq_'+id),price:gv('cep_'+id),val:gv('cev_'+id),growth:gv('ceg_'+id)});
+  });
+  return {ieMode, manualRows, incItems, expItems};
+}
+
+</script>
+</body>
+</html>
