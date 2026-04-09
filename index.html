@@ -829,11 +829,11 @@ function buildIndForm(){
     </div>
     <div class="fg fg2" style="margin-bottom:7px">
       <div class="ff"><label>ເປົ້າໝາຍ</label><input id="f_purpose" placeholder="ທຸລະກິດ..."></div>
-      <div class="ff"><label>ແຫຼ່ງທຶນ</label><input id="f_srcfund" placeholder="ລາຍໄດ້..."></div>
+      <div class="ff"><label>ແຫຼ່ງທຶນຊຳລະ</label><input id="f_srcfund" placeholder="ລາຍໄດ້..."></div>
       <div class="ff"><label>ຊຳລະຕົ້ນ</label><input id="f_ppay" placeholder="ທຸກເດືອນ..."></div>
       <div class="ff"><label>ຊຳລະດອກ</label><input id="f_ipay" placeholder="ທຸກເດືອນ..."></div>
     </div>
-    <div class="ff"><label>ວ່າງເວທີ</label><input id="f_coll"></div>
+    <div class="ff"><label>ແຫຼ່ງທຶນ</label><input id="f_coll"></div>
     <div class="ff" style="margin-top:7px"><label>ແຜນການໃຊ້ເງິນ</label><textarea id="f_useplan"></textarea></div>
   </div></div>
   <div class="card"><div class="card-hdr ch-gold">2. ຂໍ້ມູນສ່ວນຕົວ</div><div class="card-body">
@@ -898,7 +898,7 @@ function buildCoForm(){
       <div class="ff"><label>ຊຳລະຕົ້ນ</label><input id="f_ppay"></div>
       <div class="ff"><label>ຊຳລະດອກ</label><input id="f_ipay"></div>
     </div>
-    <div class="ff"><label>ວ່າງເວທີ</label><input id="f_coll"></div>
+    <div class="ff"><label>ແຫຼ່ງທຶນ</label><input id="f_coll"></div>
     <div class="ff" style="margin-top:7px"><label>ແຜນໃຊ້ເງິນ</label><textarea id="f_useplan"></textarea></div>
   </div></div>
   <div class="card"><div class="card-hdr ch-gold">2. ຂໍ້ມູນວິສາຫະກິດ</div><div class="card-body">
@@ -1256,7 +1256,7 @@ function buildPageForm(){
     <div class="prow2"><span class="plbl">ວົງເງິນ:</span><span class="pval">${P?fmtC(P):'.'}</span></div>
     <div class="prow2"><span class="plbl">ເປົ້າໝາຍ:</span><span class="pval">${gv('f_purpose')}</span></div>
     <div class="prow2"><span class="plbl">ໄລຍະ / ດອກ:</span><span class="pval">${gv('f_term')||'.'} ດ. | ${gv('f_rate')||'.'}%/ປີ</span></div>
-    <div class="prow2"><span class="plbl">ວ່າງເວທີ:</span><span class="pval">${gv('f_coll')}</span></div>
+    <div class="prow2"><span class="plbl">ແຫຼ່ງທຶນ:</span><span class="pval">${gv('f_coll')}</span></div>
     <div class="prow2"><span class="plbl">ຊຳລະຕົ້ນ / ດອກ:</span><span class="pval">${gv('f_ppay')||'.'} | ${gv('f_ipay')}</span></div>
     ${useplanSec}
   </div>
